@@ -1,0 +1,146 @@
+@file:androidx.annotation.OptIn(markerClass = [UnstableApi::class])
+
+package org.fossify.gallery.fragments
+
+import android.graphics.Color
+import android.view.Gravity
+import android.view.HapticFeedbackConstants
+import android.view.MotionEvent
+import android.view.TextureView
+import android.view.ViewConfiguration
+import android.widget.FrameLayout
+import androidx.core.view.isVisible
+import androidx.media3.common.AudioAttributes
+import androidx.media3.common.C
+import androidx.media3.common.MediaItem
+import androidx.media3.common.MimeTypes
+import androidx.media3.common.PlaybackException
+import androidx.media3.common.Player
+import androidx.media3.common.VideoSize
+import androidx.media3.common.util.UnstableApi
+import androidx.media3.datasource.DefaultDataSource
+import androidx.media3.datasource.ResolvingDataSource
+import androidx.media3.exoplayer.ExoPlayer
+import androidx.media3.exoplayer.source.ProgressiveMediaSource
+import androidx.media3.extractor.mp4.Mp4Extractor
+import org.fossify.commons.extensions.getProperBackgroundColor
+import org.fossify.commons.extensions.toast
+import org.fossify.gallery.R
+import org.fossify.gallery.databinding.PagerPhotoItemBinding
+import org.fossify.gallery.extensions.config
+import org.fossify.gallery.helpers.MotionPhoto
+import java.io.EOFException
+import kotlin.math.abs
+import kotlin.math.roundToInt
+
+/** Exists only for a motion photo. The original image and its zoom state stay underneath the clip. */
+internal class MotionPhotoPlayer(private val binding: PagerPhotoItemBinding, private val photo: MotionPhoto) {
+    private val context = binding.root.context
+    private val touchSlop = ViewConfiguration.get(context).scaledTouchSlop
+    private var downX = 0f
+    private var downY = 0f
+    private var holding = false
+    private var player: ExoPlayer? = null
+    private val holdToPlay = Runnable {
+        holding = true
+        binding.root.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS)
+        play()
+    }
+
+    init {
+        binding.motionPlay.setOnClickListener { if (player == null) play() else stop() }
+    }
+
+    // Observe the photo's existing gestures without consuming taps, zoom or page swipes.
+    fun onTouch(event: MotionEvent, zoomedOut: Boolean) {
+        when (event.actionMasked) {
+            MotionEvent.ACTION_DOWN -> if (zoomedOut && player == null) {
+                downX = event.x
+                downY = event.y
+                binding.root.postDelayed(holdToPlay, ViewConfiguration.getLongPressTimeout().toLong())
+            }
+            MotionEvent.ACTION_MOVE -> if (abs(event.x - downX) > touchSlop || abs(event.y - downY) > touchSlop) {
+                binding.root.removeCallbacks(holdToPlay)
+            }
+            MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL, MotionEvent.ACTION_POINTER_DOWN -> {
+                binding.root.removeCallbacks(holdToPlay)
+                if (holding || event.actionMasked == MotionEvent.ACTION_POINTER_DOWN) stop()
+            }
+        }
+    }
+
+    private fun play() {
+        binding.root.removeCallbacks(holdToPlay)
+        if (player != null || !binding.root.isShown) return
+        val surface = TextureView(context).apply { isOpaque = false }
+        binding.motionOverlay.apply {
+            addView(surface)
+            isVisible = true
+        }
+        binding.motionPlay.setText(R.string.stop_motion_photo)
+        binding.motionPlay.setCompoundDrawablesRelativeWithIntrinsicBounds(0, 0, 0, 0)
+        val muted = context.config.muteVideos
+        val current = ExoPlayer.Builder(context).build()
+        player = current
+        current.apply {
+            volume = if (muted) 0f else 1f
+            setAudioAttributes(AudioAttributes.DEFAULT, !muted)
+            setVideoTextureView(surface)
+            addListener(object : Player.Listener {
+                override fun onVideoSizeChanged(videoSize: VideoSize) {
+                    if (player !== current || videoSize.width == 0 || videoSize.height == 0) return
+                    val width = videoSize.width * videoSize.pixelWidthHeightRatio
+                    val scale = minOf(binding.root.width / width, binding.root.height.toFloat() / videoSize.height)
+                    surface.layoutParams = FrameLayout.LayoutParams((width * scale).roundToInt(), (videoSize.height * scale).roundToInt(), Gravity.CENTER)
+                }
+
+                override fun onRenderedFirstFrame() {
+                    if (player !== current) return
+                    val background = if (context.config.blackBackground) Color.BLACK else context.getProperBackgroundColor()
+                    binding.motionOverlay.setBackgroundColor(background)
+                }
+
+                override fun onPlaybackStateChanged(playbackState: Int) {
+                    if (player === current && playbackState == Player.STATE_ENDED) this@MotionPhotoPlayer.stop()
+                }
+
+                override fun onPlayerError(error: PlaybackException) {
+                    if (player !== current) return
+                    this@MotionPhotoPlayer.stop()
+                    context.toast(R.string.motion_photo_error)
+                }
+            })
+            setMediaSource(videoSource())
+            prepare()
+            playWhenReady = true
+        }
+    }
+
+    // Keep Media3 seeks relative to the MP4. No copy to disk or full-file byte array is needed.
+    private fun videoSource(): ProgressiveMediaSource {
+        val video = photo.video
+        val factory = ResolvingDataSource.Factory(DefaultDataSource.Factory(context)) { request ->
+            val remaining = video.length - request.position
+            if (remaining <= 0) throw EOFException()
+            val length = if (request.length == C.LENGTH_UNSET.toLong()) remaining else minOf(request.length, remaining)
+            request.subrange(video.offset, length)
+        }
+        val item = MediaItem.Builder().setUri(photo.uri).setMimeType(MimeTypes.VIDEO_MP4).build()
+        return ProgressiveMediaSource.Factory(factory, Mp4Extractor.FACTORY).createMediaSource(item)
+    }
+
+    fun stop() {
+        binding.root.removeCallbacks(holdToPlay)
+        holding = false
+        val current = player ?: return
+        player = null
+        current.release()
+        binding.motionOverlay.apply {
+            isVisible = false
+            removeAllViews()
+            background = null
+        }
+        binding.motionPlay.setText(R.string.play_motion_photo)
+        binding.motionPlay.setCompoundDrawablesRelativeWithIntrinsicBounds(R.drawable.ic_play_vector, 0, 0, 0)
+    }
+}

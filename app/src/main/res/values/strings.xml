@@ -2,6 +2,10 @@
 <resources>
     <string name="app_launcher_name">Gallery</string>
     <string name="edit">Edit</string>
+    <string name="motion_photo_label">LIVE</string>
+    <string name="play_motion_photo">Play motion photo</string>
+    <string name="stop_motion_photo">Stop playback</string>
+    <string name="motion_photo_error">Could not play this motion photo.</string>
     <string name="open_camera">Open camera</string>
     <string name="hidden">(hidden)</string>
     <string name="excluded">(excluded)</string>

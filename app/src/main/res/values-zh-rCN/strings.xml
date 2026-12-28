@@ -2,6 +2,10 @@
 <resources>
     <string name="app_launcher_name">图库</string>
     <string name="edit">编辑</string>
+    <string name="motion_photo_label">动态</string>
+    <string name="play_motion_photo">播放动态照片</string>
+    <string name="stop_motion_photo">停止播放</string>
+    <string name="motion_photo_error">无法播放这张动态照片</string>
     <string name="open_camera">打开相机</string>
     <string name="hidden">(隐藏)</string>
     <string name="excluded">(排除)</string>

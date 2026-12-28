@@ -174,6 +174,7 @@ detekt {
 }
 
 dependencies {
+    testImplementation(libs.junit)
     implementation(libs.fossify.commons)
     implementation(libs.androidx.print)
     implementation(libs.android.image.cropper)

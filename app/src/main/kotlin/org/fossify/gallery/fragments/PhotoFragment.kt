@@ -20,6 +20,7 @@ import android.view.MotionEvent
 import android.view.View
 import android.view.ViewGroup
 import android.view.WindowManager
+import android.widget.RelativeLayout
 import androidx.core.graphics.drawable.toBitmapOrNull
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat.Type
@@ -30,6 +31,7 @@ import androidx.exifinterface.media.ExifInterface.ORIENTATION_ROTATE_90
 import androidx.exifinterface.media.ExifInterface.ORIENTATION_TRANSPOSE
 import androidx.exifinterface.media.ExifInterface.ORIENTATION_TRANSVERSE
 import androidx.exifinterface.media.ExifInterface.TAG_ORIENTATION
+import androidx.lifecycle.lifecycleScope
 import com.alexvasilkov.gestures.GestureController
 import com.alexvasilkov.gestures.State
 import com.bumptech.glide.Glide
@@ -52,6 +54,10 @@ import com.github.penfeizhou.animation.webp.WebPDrawable
 import com.squareup.picasso.Callback
 import com.squareup.picasso.Picasso
 import it.sephiroth.android.library.exif2.ExifInterface
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import org.apache.sanselan.common.byteSources.ByteSourceInputStream
 import org.apache.sanselan.formats.jpeg.JpegImageParser
 import org.fossify.commons.extensions.beGone
@@ -81,6 +87,7 @@ import org.fossify.gallery.activities.ViewPagerActivity
 import org.fossify.gallery.adapters.PortraitPhotosAdapter
 import org.fossify.gallery.databinding.PagerPhotoItemBinding
 import org.fossify.gallery.extensions.config
+import org.fossify.gallery.extensions.getActionBarHeight
 import org.fossify.gallery.extensions.getBottomActionsHeight
 import org.fossify.gallery.extensions.sendFakeClick
 import org.fossify.gallery.helpers.ColorModeHelper
@@ -88,6 +95,7 @@ import org.fossify.gallery.helpers.HIGH_TILE_DPI
 import org.fossify.gallery.helpers.LOW_TILE_DPI
 import org.fossify.gallery.helpers.MAX_ZOOM_EQUALITY_TOLERANCE
 import org.fossify.gallery.helpers.MEDIUM
+import org.fossify.gallery.helpers.MotionPhoto
 import org.fossify.gallery.helpers.MyGlideImageDecoder
 import org.fossify.gallery.helpers.NORMAL_TILE_DPI
 import org.fossify.gallery.helpers.PicassoRegionDecoder
@@ -129,6 +137,8 @@ class PhotoFragment : ViewPagerFragment() {
     private var mCurrentGestureViewZoom = 1f
     private var mInitialZoom = 1f
     private var mHasInitialZoom = false
+    private var motionRead: Job? = null
+    private var motionPlayer: MotionPhotoPlayer? = null
 
     private var mStoredShowExtendedDetails = false
     private var mStoredHideExtendedDetails = false
@@ -184,20 +194,27 @@ class PhotoFragment : ViewPagerFragment() {
             setupGesturesViewStateListener()
             gesturesView.setOnTouchListener { v, event ->
                 val allowDownGesture = context.config.allowDownGesture
-                if (allowDownGesture && abs(mCurrentGestureViewZoom - mInitialZoom) < MAX_ZOOM_EQUALITY_TOLERANCE) {
+                val zoomedOut = abs(mCurrentGestureViewZoom - mInitialZoom) < MAX_ZOOM_EQUALITY_TOLERANCE
+                motionPlayer?.onTouch(event, zoomedOut)
+                if (allowDownGesture && zoomedOut) {
                     handleEvent(event)
                 }
                 false
             }
 
             subsamplingView.setOnTouchListener { v, event ->
-                if (subsamplingView.isZoomedOut() && context.config.allowDownGesture) handleEvent(event)
+                val zoomedOut = subsamplingView.isZoomedOut()
+                motionPlayer?.onTouch(event, zoomedOut)
+                if (zoomedOut && context.config.allowDownGesture) handleEvent(event)
                 false
             }
         }
 
         ViewCompat.setOnApplyWindowInsetsListener(binding.photoHolder) { _, insets ->
             val system = insets.getInsetsIgnoringVisibility(Type.systemBars())
+            binding.motionPlay.updateLayoutParams<RelativeLayout.LayoutParams> {
+                topMargin = system.top + resources.getActionBarHeight(context) + resources.getDimensionPixelSize(org.fossify.commons.R.dimen.normal_margin)
+            }
             binding.bottomActionsDummy.updateLayoutParams<ViewGroup.LayoutParams> {
                 height = resources.getBottomActionsHeight() + system.bottom
             }
@@ -260,7 +277,28 @@ class PhotoFragment : ViewPagerFragment() {
         return mView
     }
 
+    private fun checkMotionPhoto() {
+        if (!mWasInit || !mIsFragmentVisible || !isResumed || !mMedium.isImage() || motionRead != null) return
+        // External viewers may grant access only to the original content URI, not its resolved file path.
+        val path = if (mOriginalPath.startsWith("content://")) mOriginalPath else getPathToLoad(mMedium)
+        val context = requireContext().applicationContext
+        motionRead = viewLifecycleOwner.lifecycleScope.launch {
+            val motion = withContext(Dispatchers.IO) { MotionPhoto.read(context, path, allowScan = true) } ?: return@launch
+            motionPlayer = MotionPhotoPlayer(binding, motion)
+            binding.motionPlay.beVisibleIf(!mIsFullscreen)
+        }
+    }
+
+    private fun stopMotionPhoto() {
+        motionPlayer?.stop()
+        if (motionRead?.isActive == true) {
+            motionRead?.cancel()
+            motionRead = null
+        }
+    }
+
     override fun onPause() {
+        stopMotionPhoto()
         super.onPause()
         activity?.window?.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         storeStateVariables()
@@ -268,6 +306,7 @@ class PhotoFragment : ViewPagerFragment() {
 
     override fun onResume() {
         super.onResume()
+        checkMotionPhoto()
         val config = requireContext().config
         if (mWasInit && (config.showExtendedDetails != mStoredShowExtendedDetails || config.extendedDetails != mStoredExtendedDetails)) {
             initExtendedDetails()
@@ -307,6 +346,10 @@ class PhotoFragment : ViewPagerFragment() {
     }
 
     override fun onDestroyView() {
+        stopMotionPhoto()
+        motionPlayer = null
+        motionRead = null
+        mWasInit = false
         super.onDestroyView()
         if (activity?.isDestroyed == false) {
             binding.subsamplingView.recycle()
@@ -324,6 +367,7 @@ class PhotoFragment : ViewPagerFragment() {
 
     override fun onConfigurationChanged(newConfig: Configuration) {
         super.onConfigurationChanged(newConfig)
+        motionPlayer?.stop()
         if (!mWasInit) {
             return
         }
@@ -354,6 +398,7 @@ class PhotoFragment : ViewPagerFragment() {
         super.setMenuVisibility(menuVisible)
         mIsFragmentVisible = menuVisible
         if (mWasInit) {
+            if (menuVisible) checkMotionPhoto() else stopMotionPhoto()
             val isNotAnimatedContent =
                 !mMedium.isGIF() && !mMedium.isApng() && !mMedium.isAvif() && !mMedium.isWebP()
             if (isNotAnimatedContent) {
@@ -902,6 +947,7 @@ class PhotoFragment : ViewPagerFragment() {
     }
 
     fun rotateImageViewBy(degrees: Int) {
+        motionPlayer?.stop()
         if (mIsSubsamplingVisible) {
             binding.subsamplingView.rotateBy(degrees)
         } else {
@@ -952,6 +998,7 @@ class PhotoFragment : ViewPagerFragment() {
     override fun fullscreenToggled(isFullscreen: Boolean) {
         this.mIsFullscreen = isFullscreen
         binding.apply {
+            motionPlay.beVisibleIf(motionPlayer != null && !isFullscreen)
             photoDetails.apply {
                 if (mStoredShowExtendedDetails && isVisible() && context != null && resources != null) {
                     if (mStoredHideExtendedDetails) {

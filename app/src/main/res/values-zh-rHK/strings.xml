@@ -2,6 +2,10 @@
 <resources>
     <string name="app_launcher_name">圖庫</string>
     <string name="edit">編輯</string>
+    <string name="motion_photo_label">動態</string>
+    <string name="play_motion_photo">播放動態相片</string>
+    <string name="stop_motion_photo">停止播放</string>
+    <string name="motion_photo_error">無法播放這張動態相片</string>
     <string name="open_camera">開啟相機</string>
     <string name="hidden">（已隱藏）</string>
     <string name="pin_folder">釘選資料夾</string>

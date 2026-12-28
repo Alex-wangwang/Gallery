@@ -4,15 +4,22 @@ import android.content.Intent
 import android.content.pm.ShortcutInfo
 import android.content.pm.ShortcutManager
 import android.graphics.drawable.Icon
+import android.util.LruCache
 import android.view.Menu
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
+import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.content.res.AppCompatResources
 import androidx.core.view.allViews
+import androidx.lifecycle.lifecycleScope
 import com.bumptech.glide.Glide
 import com.qtalk.recyclerviewfastscroller.RecyclerViewFastScroller
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import org.fossify.commons.activities.BaseSimpleActivity
 import org.fossify.commons.adapters.MyRecyclerViewAdapter
 import org.fossify.commons.dialogs.PropertiesDialog
@@ -78,6 +85,7 @@ import org.fossify.gallery.extensions.tryCopyMoveFilesTo
 import org.fossify.gallery.extensions.updateDBMediaPath
 import org.fossify.gallery.extensions.updateFavorite
 import org.fossify.gallery.extensions.updateFavoritePaths
+import org.fossify.gallery.helpers.MotionPhoto
 import org.fossify.gallery.helpers.PATH
 import org.fossify.gallery.helpers.RECYCLE_BIN
 import org.fossify.gallery.helpers.ROUNDED_CORNERS_BIG
@@ -121,6 +129,8 @@ class MediaAdapter(
     private var cropThumbnails = config.cropThumbnails
     private var displayFilenames = config.displayFileNames
     private var showFileTypes = config.showThumbnailFileTypes
+    private val motionPhotos = LruCache<String, Boolean>(512)
+    private val thumbnailIo = Dispatchers.IO.limitedParallelism(2)
 
     var sorting = config.getFolderSorting(if (config.showAll) SHOW_ALL else path)
     var dateFormat = config.dateFormat
@@ -249,6 +259,7 @@ class MediaAdapter(
 
     override fun onViewRecycled(holder: ViewHolder) {
         super.onViewRecycled(holder)
+        (holder.itemView.findViewById<TextView>(R.id.file_type)?.tag as? Job)?.cancel()
         if (!activity.isDestroyed) {
             val itemView = holder.itemView
             val tmb = itemView.allViews.firstOrNull { it.id == R.id.medium_thumbnail }
@@ -655,6 +666,24 @@ class MediaAdapter(
         notifyDataSetChanged()
     }
 
+    private fun TextView.showMotionPhotoLabel(medium: Medium, path: String) {
+        if (!medium.isImage() || !(medium.isHeic() || medium.name.endsWith(".jpg", true) || medium.name.endsWith(".jpeg", true))) return
+
+        val key = "$path:${medium.modified}:${medium.size}"
+        setText(R.string.motion_photo_label)
+        motionPhotos.get(key)?.let {
+            beVisibleIf(it)
+            return
+        }
+
+        // Only check bound thumbnails. Rebinding/recycling cancels the previous update for this label.
+        tag = activity.lifecycleScope.launch {
+            val hasVideo = withContext(thumbnailIo) { MotionPhoto.read(context, path) != null }
+            motionPhotos.put(key, hasVideo)
+            beVisibleIf(hasVideo)
+        }
+    }
+
     private fun setupThumbnail(view: View, medium: Medium) {
         val isSelected = selectedKeys.contains(medium.path.hashCode())
         bindItem(view, medium).apply {
@@ -683,6 +712,8 @@ class MediaAdapter(
                 playPortraitOutline?.beVisibleIf(showFileTypes)
             }
 
+            (fileType?.tag as? Job)?.cancel()
+            fileType?.tag = null
             if (showFileTypes && (medium.isGIF() || medium.isRaw() || medium.isSVG())) {
                 fileType?.setText(
                     when (medium.type) {
@@ -723,6 +754,8 @@ class MediaAdapter(
             if (hasOTGConnected && root.context.isPathOnOTG(path)) {
                 path = path.getOTGPublicPath(root.context)
             }
+
+            if (showFileTypes) fileType?.showMotionPhotoLabel(medium, path)
 
             val roundedCorners = when {
                 isListViewType -> ROUNDED_CORNERS_SMALL
