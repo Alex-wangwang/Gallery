@@ -117,15 +117,18 @@ internal class MotionPhotoReader(
     private fun mp4At(offset: Long, limit: Long): MotionPhotoVideo? {
         var hasVideo = false
         var hasData = false
+        var end = offset
         for (box in boxes(offset, limit)) {
             if (box.start == offset && (box.type != "ftyp" || box.end - box.payload < 8)) return null
+            // OPPO may append watermark data and a second MP4. Keep valid trailing boxes such as vivo's UUIDs.
+            if (box.start != offset && (box.type == "ftyp" || box.type.any { it !in ' '..'~' })) break
             when (box.type) {
-                "moov" -> hasVideo = hasVideoTrack(box)
-                "mdat" -> hasData = box.end > box.payload
+                "moov" -> hasVideo = hasVideo || hasVideoTrack(box)
+                "mdat" -> hasData = hasData || box.end > box.payload
             }
-            if (hasVideo && hasData) return MotionPhotoVideo(offset, limit - offset)
+            end = box.end
         }
-        return null
+        return if (hasVideo && hasData) MotionPhotoVideo(offset, end - offset) else null
     }
 
     private fun hasVideoTrack(movie: Box): Boolean {

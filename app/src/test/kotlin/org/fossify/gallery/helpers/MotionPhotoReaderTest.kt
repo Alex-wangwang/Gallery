@@ -90,6 +90,31 @@ class MotionPhotoReaderTest {
     }
 
     @Test
+    fun oppoStopsAtThePrimaryClipBeforeWatermarkAndSecondaryVideo() {
+        val mp4 = video(largeMdat = true)
+        val subVideo = video()
+        val watermarked = box("\u0001\u0002\u0003?", ByteArray(17)) + subVideo + "wtmk".toByteArray()
+        val photo = mpfPhoto("OpCamera:VideoLength='${mp4.size}'", ByteOrder.BIG_ENDIAN)
+        val expected = MotionPhotoVideo(photo.size.toLong(), mp4.size.toLong())
+        assertEquals(expected, find(photo + mp4 + watermarked))
+        assertEquals(expected, find(photo + mp4 + subVideo, scan = true))
+    }
+
+    @Test
+    fun pixelAndVivoRetainAllMp4BoxesAfterTheGainMap() {
+        for (trailer in listOf(byteArrayOf(), box("uuid", ByteArray(32)) + box("uuid", ByteArray(16)))) {
+            val clip = video() + trailer
+            val xmp = """
+                <Container:Item Item:Semantic="Primary" Item:Mime="image/jpeg"/>
+                <Container:Item Item:Length="128" Item:Semantic="GainMap" Item:Mime="image/jpeg"/>
+                <Container:Item Item:Mime="video/mp4" Item:Semantic="MotionPhoto" Item:Length="${clip.size}"/>
+            """.trimIndent()
+            val image = jpeg(xmp) + ByteArray(128)
+            assertEquals(MotionPhotoVideo(image.size.toLong(), clip.size.toLong()), find(image + clip))
+        }
+    }
+
+    @Test
     fun samsungSefSelectsFullClipAfterAutoplayAndExcludesTheIndex() {
         val mp4 = video(largeMdat = true)
         val preview = "MotionPhoto_AutoPlay".toByteArray() + video()
