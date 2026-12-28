@@ -213,7 +213,8 @@ class PhotoFragment : ViewPagerFragment() {
         ViewCompat.setOnApplyWindowInsetsListener(binding.photoHolder) { _, insets ->
             val system = insets.getInsetsIgnoringVisibility(Type.systemBars())
             binding.motionPlay.updateLayoutParams<RelativeLayout.LayoutParams> {
-                topMargin = system.top + resources.getActionBarHeight(context) + resources.getDimensionPixelSize(org.fossify.commons.R.dimen.normal_margin)
+                val margin = resources.getDimensionPixelSize(org.fossify.commons.R.dimen.normal_margin)
+                topMargin = system.top + resources.getActionBarHeight(context) + margin
             }
             binding.bottomActionsDummy.updateLayoutParams<ViewGroup.LayoutParams> {
                 height = resources.getBottomActionsHeight() + system.bottom
@@ -278,12 +279,15 @@ class PhotoFragment : ViewPagerFragment() {
     }
 
     private fun checkMotionPhoto() {
-        if (!mWasInit || !mIsFragmentVisible || !isResumed || !mMedium.isImage() || motionRead != null) return
+        if (!mWasInit || !mIsFragmentVisible || !isResumed) return
+        if (!mMedium.isImage() || motionRead != null) return
         // External viewers may grant access only to the original content URI, not its resolved file path.
         val path = if (mOriginalPath.startsWith("content://")) mOriginalPath else getPathToLoad(mMedium)
         val context = requireContext().applicationContext
         motionRead = viewLifecycleOwner.lifecycleScope.launch {
-            val motion = withContext(Dispatchers.IO) { MotionPhoto.read(context, path, allowScan = true) } ?: return@launch
+            val motion = withContext(Dispatchers.IO) {
+                MotionPhoto.read(context, path, allowScan = true)
+            } ?: return@launch
             motionPlayer = MotionPhotoPlayer(binding, motion)
             binding.motionPlay.beVisibleIf(!mIsFullscreen)
         }

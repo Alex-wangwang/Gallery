@@ -91,12 +91,18 @@ internal class MotionPhotoPlayer(private val binding: PagerPhotoItemBinding, pri
                     if (player !== current || videoSize.width == 0 || videoSize.height == 0) return
                     val width = videoSize.width * videoSize.pixelWidthHeightRatio
                     val scale = minOf(binding.root.width / width, binding.root.height.toFloat() / videoSize.height)
-                    surface.layoutParams = FrameLayout.LayoutParams((width * scale).roundToInt(), (videoSize.height * scale).roundToInt(), Gravity.CENTER)
+                    surface.layoutParams = FrameLayout.LayoutParams(
+                        (width * scale).roundToInt(), (videoSize.height * scale).roundToInt(), Gravity.CENTER
+                    )
                 }
 
                 override fun onRenderedFirstFrame() {
                     if (player !== current) return
-                    val background = if (context.config.blackBackground) Color.BLACK else context.getProperBackgroundColor()
+                    val background = if (context.config.blackBackground) {
+                        Color.BLACK
+                    } else {
+                        context.getProperBackgroundColor()
+                    }
                     binding.motionOverlay.setBackgroundColor(background)
                 }
 

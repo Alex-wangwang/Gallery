@@ -101,6 +101,8 @@ import org.fossify.gallery.models.Medium
 import org.fossify.gallery.models.ThumbnailItem
 import org.fossify.gallery.models.ThumbnailSection
 
+private const val MOTION_PHOTO_CACHE_SIZE = 512
+
 class MediaAdapter(
     activity: BaseSimpleActivity,
     var media: ArrayList<ThumbnailItem>,
@@ -129,7 +131,7 @@ class MediaAdapter(
     private var cropThumbnails = config.cropThumbnails
     private var displayFilenames = config.displayFileNames
     private var showFileTypes = config.showThumbnailFileTypes
-    private val motionPhotos = LruCache<String, Boolean>(512)
+    private val motionPhotos = LruCache<String, Boolean>(MOTION_PHOTO_CACHE_SIZE)
     private val thumbnailIo = Dispatchers.IO.limitedParallelism(2)
 
     var sorting = config.getFolderSorting(if (config.showAll) SHOW_ALL else path)
@@ -667,7 +669,9 @@ class MediaAdapter(
     }
 
     private fun TextView.showMotionPhotoLabel(medium: Medium, path: String) {
-        if (!medium.isImage() || !(medium.isHeic() || medium.name.endsWith(".jpg", true) || medium.name.endsWith(".jpeg", true))) return
+        if (!medium.isImage()) return
+        val jpeg = medium.name.endsWith(".jpg", true) || medium.name.endsWith(".jpeg", true)
+        if (!jpeg && !medium.isHeic() && !medium.isAvif()) return
 
         val key = "$path:${medium.modified}:${medium.size}"
         setText(R.string.motion_photo_label)

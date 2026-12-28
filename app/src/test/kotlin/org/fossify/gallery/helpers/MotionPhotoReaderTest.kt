@@ -34,7 +34,8 @@ class MotionPhotoReaderTest {
                 val photo = mpfPhoto(xmp, order)
                 val expected = MotionPhotoVideo(photo.size.toLong(), mp4.size.toLong())
                 assertEquals(expected, find(photo + mp4))
-                assertEquals(expected, find(ByteArray(37) + photo + mp4 + ByteArray(5), 37, photo.size + mp4.size, scan = true))
+                val slice = ByteArray(37) + photo + mp4 + ByteArray(5)
+                assertEquals(expected, find(slice, 37, photo.size + mp4.size, scan = true))
                 assertNull(find(photo))
                 assertNull(find(photo + video(handler = "soun")))
                 assertNull(find(photo.dropLast(1).toByteArray() + byteArrayOf(0) + mp4))
@@ -132,7 +133,8 @@ class MotionPhotoReaderTest {
     fun samsungMpv2PointerIsRelativeToThePhotoAndBoundedByTheRecord() {
         val mp4 = video()
         val image = jpeg("")
-        fun pointer(start: Int, length: Int) = ByteBuffer.allocate(12).put("mpv2".toByteArray()).putInt(start).putInt(length).array()
+        fun pointer(start: Int, length: Int) =
+            ByteBuffer.allocate(12).put("mpv2".toByteArray()).putInt(start).putInt(length).array()
         val photo = image + mp4 + samsungRecord(pointer(image.size, mp4.size))
         assertEquals(MotionPhotoVideo(image.size.toLong(), mp4.size.toLong()), find(ByteArray(31) + photo, start = 31))
         assertNull(find(image + mp4 + samsungRecord(pointer(image.size, mp4.size + 1)), scan = true))
@@ -143,7 +145,8 @@ class MotionPhotoReaderTest {
     fun samsungRejectsBrokenIndexesAndDoesNotPlayAnUnrelatedPreview() {
         val image = jpeg("") + video()
         val photo = image + samsungRecord(video())
-        for (field in listOf(image.size + 4, image.size + 8, photo.size - 32, photo.size - 24, photo.size - 16, photo.size - 12, photo.size - 8)) {
+        val indexFields = listOf(32, 24, 16, 12, 8).map { photo.size - it }
+        for (field in listOf(image.size + 4, image.size + 8) + indexFields) {
             val broken = photo.copyOf()
             ByteBuffer.wrap(broken).putInt(field, -1)
             assertNull(find(broken, scan = true))
@@ -156,8 +159,32 @@ class MotionPhotoReaderTest {
         val heic = box("ftyp", "heic0000mif1".toByteArray()) + box("mdat", video())
         val mp4 = video()
         assertNull(find(heic, scan = true))
-        assertEquals(MotionPhotoVideo(heic.size + 8L, mp4.size.toLong()), find(heic + box("mpvd", mp4) + box("free", ByteArray(4))))
+        val withTrailer = heic + box("mpvd", mp4) + box("free", ByteArray(4))
+        assertEquals(MotionPhotoVideo(heic.size + 8L, mp4.size.toLong()), find(withTrailer))
         assertEquals(MotionPhotoVideo(heic.size.toLong(), mp4.size.toLong()), find(heic + mp4))
+    }
+
+    @Test
+    fun avifReadsOnlyTheVideoInsideMpvdAndRespectsTheProviderSlice() {
+        val image = box("ftyp", "avif0000mif1".toByteArray()) + box("mdat", video())
+        val mp4 = video(largeMdat = true)
+        val photo = image + box("mpvd", mp4)
+        val slice = ByteArray(13) + photo + video()
+        assertNull(find(image, scan = true))
+        assertEquals(MotionPhotoVideo(image.size + 8L, mp4.size.toLong()), find(slice, 13, photo.size))
+        assertNull(find(slice, 13, photo.size - 1, scan = true))
+    }
+
+    @Test
+    fun scanSkipsFalseCandidatesAcrossEveryBoxHeaderSplit() {
+        val mp4 = video()
+        val prefix = jpeg("") + video(handler = "soun")
+        // The search begins five bytes before the end of our JPEG, immediately after the SOS marker.
+        for (split in 1..7) {
+            val image = prefix + ByteArray(65536 - 5 - video().size - split)
+            assertNull(find(image + mp4))
+            assertEquals(MotionPhotoVideo(image.size.toLong(), mp4.size.toLong()), find(image + mp4, scan = true))
+        }
     }
 
     @Test
@@ -186,7 +213,12 @@ class MotionPhotoReaderTest {
         for (end in photo.indices) assertNull(find(photo.copyOf(end), scan = true))
     }
 
-    private fun find(bytes: ByteArray, start: Int = 0, length: Int = bytes.size - start, scan: Boolean = false): MotionPhotoVideo? {
+    private fun find(
+        bytes: ByteArray,
+        start: Int = 0,
+        length: Int = bytes.size - start,
+        scan: Boolean = false,
+    ): MotionPhotoVideo? {
         val file = folder.newFile()
         file.writeBytes(bytes)
         return file.inputStream().use { MotionPhotoReader(it.channel, start.toLong(), length.toLong()).findVideo(scan) }
