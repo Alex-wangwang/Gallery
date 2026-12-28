@@ -27,16 +27,26 @@ internal class MotionPhotoReader(
 
     private fun jpegVideo(allowScan: Boolean): MotionPhotoVideo? {
         var position = 2L
+        var indexedEnd: Long? = null
         // Skip EXIF thumbnails, ICC profiles and unrelated APP segments without loading them.
         repeat(MAX_SEGMENTS) {
             if (position > length - 4) return null
             val marker = read(position, 4)
             val type = marker.getShort(0).toInt() and 0xffff
             if (type == JPEG_SOS || type == JPEG_EOI) {
+                // Prefer valid XMP even when the MP index appeared earlier in the JPEG header.
+                val end = indexedEnd
+                if (end != null && end >= position + 2 && end <= length - 16 && read(end - 2, 2).getShort(0) == JPEG_EOI.toShort()) {
+                    mp4At(end, length)?.let { return it }
+                }
                 return if (allowScan && read(length - 2, 2).getShort(0) != JPEG_EOI.toShort()) scanVideo(position + 2) else null
             }
             val size = marker.getShort(2).toInt() and 0xffff
             if (type !in 0xff01..0xfffe || size < 2 || position + 2 + size > length) return null
+            if (type == JPEG_APP2 && indexedEnd == null && size > 6 && read(position + 4, 4).getInt(0) == MPF_SIGNATURE) {
+                val tiff = position + 8
+                indexedEnd = read(tiff, size - 6).mpfImageEnd()?.plus(tiff)
+            }
             if (type == JPEG_APP1 && size > XMP_HEADER.size + 2 && isXmp(position + 4)) {
                 val offset = position + 4 + XMP_HEADER.size
                 val count = size - 2 - XMP_HEADER.size
@@ -162,6 +172,8 @@ internal class MotionPhotoReader(
         const val JPEG_SOS = 0xffda
         const val JPEG_EOI = 0xffd9
         const val JPEG_APP1 = 0xffe1
+        const val JPEG_APP2 = 0xffe2
+        const val MPF_SIGNATURE = 0x4d504600 // MPF followed by NUL
         const val MAX_SEGMENTS = 256
         const val MAX_CANDIDATES = 16
         const val SCAN_LIMIT = 32L * 1024 * 1024
