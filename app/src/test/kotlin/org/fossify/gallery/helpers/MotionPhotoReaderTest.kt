@@ -90,6 +90,43 @@ class MotionPhotoReaderTest {
     }
 
     @Test
+    fun samsungSefSelectsFullClipAfterAutoplayAndExcludesTheIndex() {
+        val mp4 = video(largeMdat = true)
+        val preview = "MotionPhoto_AutoPlay".toByteArray() + video()
+        val heic = box("ftyp", "heic0000mif1".toByteArray()) + box("mdat", ByteArray(15))
+        for (image in listOf(jpeg(""), heic)) {
+            val prefix = image + preview
+            val photo = prefix + samsungRecord(mp4)
+            val expected = MotionPhotoVideo(prefix.size + 24L, mp4.size.toLong())
+            assertEquals(expected, find(photo))
+            assertEquals(expected, find(ByteArray(29) + photo + ByteArray(9), 29, photo.size, scan = true))
+        }
+    }
+
+    @Test
+    fun samsungMpv2PointerIsRelativeToThePhotoAndBoundedByTheRecord() {
+        val mp4 = video()
+        val image = jpeg("")
+        fun pointer(start: Int, length: Int) = ByteBuffer.allocate(12).put("mpv2".toByteArray()).putInt(start).putInt(length).array()
+        val photo = image + mp4 + samsungRecord(pointer(image.size, mp4.size))
+        assertEquals(MotionPhotoVideo(image.size.toLong(), mp4.size.toLong()), find(ByteArray(31) + photo, start = 31))
+        assertNull(find(image + mp4 + samsungRecord(pointer(image.size, mp4.size + 1)), scan = true))
+        assertNull(find(image + mp4 + samsungRecord(pointer(-1, mp4.size)), scan = true))
+    }
+
+    @Test
+    fun samsungRejectsBrokenIndexesAndDoesNotPlayAnUnrelatedPreview() {
+        val image = jpeg("") + video()
+        val photo = image + samsungRecord(video())
+        for (field in listOf(image.size + 4, image.size + 8, photo.size - 32, photo.size - 24, photo.size - 16, photo.size - 12, photo.size - 8)) {
+            val broken = photo.copyOf()
+            ByteBuffer.wrap(broken).putInt(field, -1)
+            assertNull(find(broken, scan = true))
+        }
+        assertNull(find(image + samsungRecord(video(handler = "soun")), scan = true))
+    }
+
+    @Test
     fun heicSkipsImagePayloadAndExcludesMpvdHeaderAndTrailer() {
         val heic = box("ftyp", "heic0000mif1".toByteArray()) + box("mdat", video())
         val mp4 = video()
@@ -135,6 +172,15 @@ class MotionPhotoReaderTest {
         val header = byteArrayOf(-1, -40, -1, -31, 0, 8) + "Exif\u0000\u0000".toByteArray() + byteArrayOf(-1, -31)
         val size = ByteBuffer.allocate(2).putShort((metadata.size + 2).toShort()).array()
         return header + size + metadata + byteArrayOf(-1, -38, 0, 2, 0, -1, -39)
+    }
+
+    private fun samsungRecord(data: ByteArray): ByteArray {
+        val record = ByteBuffer.allocate(24 + data.size).order(ByteOrder.LITTLE_ENDIAN)
+        record.putShort(0).putShort(0x0a30).putInt(16).put("MotionPhoto_Data".toByteArray()).put(data)
+        val index = ByteBuffer.allocate(32).order(ByteOrder.LITTLE_ENDIAN)
+        index.put("SEFH".toByteArray()).putInt(107).putInt(1)
+        index.putShort(0).putShort(0x0a30).putInt(record.capacity()).putInt(record.capacity())
+        return record.array() + index.putInt(24).put("SEFT".toByteArray()).array()
     }
 
     private fun mpfPhoto(xmp: String, order: ByteOrder): ByteArray {

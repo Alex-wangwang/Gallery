@@ -18,11 +18,19 @@ internal class MotionPhotoReader(
     fun findVideo(allowScan: Boolean = false): MotionPhotoVideo? {
         if (start < 0 || length < 16 || length > channel.size() - start) return null
         val first = read(0, 12)
-        return when {
-            first.getShort(0) == JPEG_SOI -> jpegVideo(allowScan)
-            first.code(4) == "ftyp" && first.code(8) in HEIF_BRANDS -> heifVideo()
-            else -> null
+        val jpeg = first.getShort(0) == JPEG_SOI
+        if (!jpeg && (first.code(4) != "ftyp" || first.code(8) !in HEIF_BRANDS)) return null
+
+        val tail = read(length - 8, 8)
+        val hasSef = tail.getInt(4) == SEF_TRAILER
+        val canScan = allowScan && !hasSef && tail.getShort(6) != JPEG_EOI.toShort()
+        if (hasSef) {
+            // Samsung may put a short AutoPlay preview before the full clip. Never scan into that preview.
+            samsungMotionPhoto(length, Integer.reverseBytes(tail.getInt(0))) { offset, size -> read(offset, size) }?.let {
+                mp4At(it.offset, it.offset + it.length)?.let { video -> return video }
+            }
         }
+        return if (jpeg) jpegVideo(canScan) else heifVideo()
     }
 
     private fun jpegVideo(allowScan: Boolean): MotionPhotoVideo? {
@@ -39,7 +47,7 @@ internal class MotionPhotoReader(
                 if (end != null && end >= position + 2 && end <= length - 16 && read(end - 2, 2).getShort(0) == JPEG_EOI.toShort()) {
                     mp4At(end, length)?.let { return it }
                 }
-                return if (allowScan && read(length - 2, 2).getShort(0) != JPEG_EOI.toShort()) scanVideo(position + 2) else null
+                return if (allowScan) scanVideo(position + 2) else null
             }
             val size = marker.getShort(2).toInt() and 0xffff
             if (type !in 0xff01..0xfffe || size < 2 || position + 2 + size > length) return null
@@ -174,6 +182,7 @@ internal class MotionPhotoReader(
         const val JPEG_APP1 = 0xffe1
         const val JPEG_APP2 = 0xffe2
         const val MPF_SIGNATURE = 0x4d504600 // MPF followed by NUL
+        const val SEF_TRAILER = 0x53454654 // SEFT
         const val MAX_SEGMENTS = 256
         const val MAX_CANDIDATES = 16
         const val SCAN_LIMIT = 32L * 1024 * 1024
