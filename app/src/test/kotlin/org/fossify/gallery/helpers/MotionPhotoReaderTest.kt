@@ -79,6 +79,37 @@ class MotionPhotoReaderTest {
     }
 
     @Test
+    fun metadataStrippedScanAllowsJpegEoiInsideVideoTail() {
+        val photo = jpeg("")
+        for (suffix in listOf(byteArrayOf(0, 0), byteArrayOf(-1, -39))) {
+            val mp4 = video() + box("free", ByteArray(6) + suffix)
+            val bytes = photo + mp4
+            val expected = MotionPhotoVideo(photo.size.toLong(), mp4.size.toLong())
+            assertNull(find(bytes))
+            assertEquals(expected, find(bytes, scan = true))
+            assertEquals(expected, find(ByteArray(31) + bytes + video(), 31, bytes.size, scan = true))
+        }
+    }
+
+    @Test
+    fun jpegEoiSuffixDoesNotBypassFallbackVideoValidation() {
+        val photo = jpeg("")
+        val suffix = box("free", byteArrayOf(-1, -39))
+        assertNull(find(photo, scan = true))
+        assertNull(find(photo + suffix, scan = true))
+        assertNull(find(photo + video(handler = "soun") + suffix, scan = true))
+        assertNull(find(photo + video().copyOf(32) + suffix, scan = true))
+        assertNull(find(photo + video() + suffix, length = photo.size, scan = true))
+
+        // An MP4 stored inside a JPEG metadata segment is not an appended motion clip.
+        val embedded = video()
+        val size = ByteBuffer.allocate(2).putShort((embedded.size + 2).toShort()).array()
+        val metadata = byteArrayOf(-1, -29) + size + embedded
+        val still = photo.copyOfRange(0, 2) + metadata + photo.copyOfRange(2, photo.size)
+        assertNull(find(still, scan = true))
+    }
+
+    @Test
     fun contentProviderSliceRespectsBothBounds() {
         val mp4 = video()
         val photo = jpeg("GCamera:MicroVideoOffset='${mp4.size}'")

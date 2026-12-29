@@ -24,7 +24,8 @@ internal class MotionPhotoReader(
 
         val tail = read(length - SEF_FOOTER, SEF_FOOTER)
         val hasSef = tail.fourCC(Int.SIZE_BYTES) == "SEFT"
-        val canScan = allowScan && !hasSef && tail.getShort(SEF_FOOTER - 2) != JPEG_EOI.toShort()
+        // A valid MP4 payload can also end with JPEG's EOI bytes.
+        val canScan = allowScan && !hasSef
         if (hasSef) {
             // Samsung may put a short AutoPlay preview before the full clip. Never scan into that preview.
             val indexSize = Integer.reverseBytes(tail.getInt(0))
