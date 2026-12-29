@@ -85,7 +85,6 @@ import org.fossify.gallery.helpers.GROUP_BY_DATE_TAKEN_DAILY
 import org.fossify.gallery.helpers.GROUP_BY_DATE_TAKEN_MONTHLY
 import org.fossify.gallery.helpers.GROUP_BY_LAST_MODIFIED_DAILY
 import org.fossify.gallery.helpers.GROUP_BY_LAST_MODIFIED_MONTHLY
-import org.fossify.gallery.helpers.IsoTypeReader
 import org.fossify.gallery.helpers.LOCATION_INTERNAL
 import org.fossify.gallery.helpers.LOCATION_OTG
 import org.fossify.gallery.helpers.LOCATION_SD
@@ -115,9 +114,6 @@ import org.fossify.gallery.models.Medium
 import org.fossify.gallery.models.ThumbnailItem
 import org.fossify.gallery.svg.SvgSoftwareLayerSetter
 import java.io.File
-import java.io.FileInputStream
-import java.nio.ByteBuffer
-import java.nio.channels.FileChannel
 import java.util.Locale
 import kotlin.math.max
 import kotlin.math.min
@@ -1122,73 +1118,6 @@ fun Context.updateWidgets() {
             putExtra(AppWidgetManager.EXTRA_APPWIDGET_IDS, widgetIDs)
             sendBroadcast(this)
         }
-    }
-}
-
-// based on https://github.com/sannies/mp4parser/blob/master/examples/src/main/java/com/google/code/mp4parser/example/PrintStructure.java
-fun Context.parseFileChannel(
-    path: String,
-    fc: FileChannel,
-    level: Int,
-    start: Long,
-    end: Long,
-    callback: () -> Unit
-) {
-    val fileChannelContainers = arrayListOf("moov", "trak", "mdia", "minf", "udta", "stbl")
-    try {
-        var iteration = 0
-        var currEnd = end
-        fc.position(start)
-        if (currEnd <= 0) {
-            currEnd = start + fc.size()
-        }
-
-        while (currEnd - fc.position() > 8) {
-            // just a check to avoid deadloop at some videos
-            if (iteration++ > 50) {
-                return
-            }
-
-            val begin = fc.position()
-            val byteBuffer = ByteBuffer.allocate(8)
-            fc.read(byteBuffer)
-            byteBuffer.rewind()
-            val size = IsoTypeReader.readUInt32(byteBuffer)
-            val type = IsoTypeReader.read4cc(byteBuffer)
-            val newEnd = begin + size
-
-            if (type == "uuid") {
-                val fis = FileInputStream(File(path))
-                fis.skip(begin)
-
-                val sb = StringBuilder()
-                val buffer = ByteArray(1024)
-                while (sb.length < size) {
-                    val n = fis.read(buffer)
-                    if (n != -1) {
-                        sb.append(String(buffer, 0, n))
-                    } else {
-                        break
-                    }
-                }
-
-                val xmlString = sb.toString().lowercase(Locale.getDefault())
-                if (
-                    xmlString.contains("gspherical:projectiontype>equirectangular")
-                    || xmlString.contains("gspherical:projectiontype=\"equirectangular\"")
-                ) {
-                    callback.invoke()
-                }
-                return
-            }
-
-            if (fileChannelContainers.contains(type)) {
-                parseFileChannel(path, fc, level + 1, begin + 8, newEnd, callback)
-            }
-
-            fc.position(newEnd)
-        }
-    } catch (ignored: Exception) {
     }
 }
 
