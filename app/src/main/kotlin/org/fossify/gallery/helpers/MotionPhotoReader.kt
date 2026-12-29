@@ -36,7 +36,13 @@ internal class MotionPhotoReader(
 
     private fun ByteBuffer.isHeif() = fourCC(Int.SIZE_BYTES) == "ftyp" && fourCC(2 * Int.SIZE_BYTES) in HEIF_BRANDS
 
+    private fun huaweiVideo(): MotionPhotoVideo? {
+        val clip = huaweiMotionPhoto(length) { offset, size -> read(offset, size) } ?: return null
+        return mp4.videoAt(clip.offset, clip.offset + clip.length)
+    }
+
     private fun jpegVideo(allowScan: Boolean): MotionPhotoVideo? {
+        huaweiVideo()?.let { return it }
         var position = 2L
         var indexedEnd: Long? = null
         // Skip EXIF thumbnails, ICC profiles and unrelated APP segments without loading them.

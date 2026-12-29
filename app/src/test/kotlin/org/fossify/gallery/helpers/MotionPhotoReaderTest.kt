@@ -155,6 +155,62 @@ class MotionPhotoReaderTest {
     }
 
     @Test
+    fun huaweiLiveFooterLocatesVideoWithoutScanningAndExcludesExtensions() {
+        val image = jpeg("") + "ctrace\u0000\u0000".toByteArray()
+        val mp4 = video()
+        val expected = MotionPhotoVideo(image.size.toLong(), mp4.size.toLong())
+        val version = "v3_f36".padEnd(20).toByteArray()
+        val records = box("\u0006\u0000\u0000\u0000", ByteArray(18)) + "v3_f31_c".padEnd(20).toByteArray()
+        for (extension in listOf(byteArrayOf(), version, records)) {
+            val photo = image + mp4 + extension + huaweiFooter(mp4.size + extension.size)
+            assertEquals(expected, find(photo))
+            assertEquals(expected, find(photo, scan = true))
+        }
+    }
+
+    @Test
+    fun huaweiLiveFooterAndVideoStayInsideTheProviderSlice() {
+        val image = jpeg("") + ByteArray(17)
+        val mp4 = video(largeMdat = true)
+        val photo = image + mp4 + huaweiFooter(mp4.size)
+        val wrapped = ByteArray(31) + photo + video() + huaweiFooter(mp4.size)
+        val expected = MotionPhotoVideo(image.size.toLong(), mp4.size.toLong())
+        assertEquals(expected, find(wrapped, 31, photo.size))
+        assertEquals(expected, find(wrapped, 31, photo.size, scan = true))
+        for (cut in 1..40) assertNull(find(wrapped, 31, photo.size - cut))
+        assertNull(find(wrapped, 31, photo.size + 1))
+        assertNull(find(image + mp4 + huaweiFooter(mp4.size + image.size + 1)))
+    }
+
+    @Test
+    fun huaweiRejectsMalformedAndOutOfRangeLiveLengths() {
+        val image = jpeg("")
+        val mp4 = video()
+        for (field in listOf(
+            "LIVE_", "LIVE_0", "LIVE_15", "LIVE_-1", "LIVE_+${mp4.size}", "LIVE_999999999999999",
+            "LIVE_1 00", "LIVE_00000000000000x", "LIVE_${mp4.size}\u0000", "LIVE_${mp4.size}\n", "live_${mp4.size}",
+        )) {
+            val footer = "0:1299".padEnd(20).toByteArray() + field.padEnd(20).toByteArray()
+            assertNull(field, find(image + mp4 + footer))
+        }
+        assertNull(find(image + mp4 + huaweiFooter(mp4.size - 1)))
+        assertNull(find(image + mp4 + huaweiFooter(mp4.size + 1)))
+        for (end in 0..40) assertNull(find((image + huaweiFooter(mp4.size)).copyOf(image.size + end)))
+    }
+
+    @Test
+    fun huaweiRequiresVideoTrackAndCompleteMp4Data() {
+        val image = jpeg("")
+        for (clip in listOf(video(handler = "soun"), video().dropLast(1).toByteArray(), ByteArray(100))) {
+            assertNull(find(image + clip + huaweiFooter(clip.size)))
+        }
+        val mp4 = video()
+        val truncated = mp4.dropLast(1).toByteArray()
+        assertNull(find(image + truncated + huaweiFooter(mp4.size)))
+        assertNull(find(image + truncated + huaweiFooter(truncated.size)))
+    }
+
+    @Test
     fun heicSkipsImagePayloadAndExcludesMpvdHeaderAndTrailer() {
         val heic = box("ftyp", "heic0000mif1".toByteArray()) + box("mdat", video())
         val mp4 = video()
@@ -239,6 +295,9 @@ class MotionPhotoReaderTest {
         index.putShort(0).putShort(0x0a30).putInt(record.capacity()).putInt(record.capacity())
         return record.array() + index.putInt(24).put("SEFT".toByteArray()).array()
     }
+
+    private fun huaweiFooter(length: Int) =
+        "839:1439".padEnd(20).toByteArray() + "LIVE_$length".padEnd(20).toByteArray()
 
     private fun mpfPhoto(xmp: String, order: ByteOrder): ByteArray {
         val image = jpeg(xmp)
