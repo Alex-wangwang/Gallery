@@ -811,6 +811,7 @@ class ViewPagerActivity : BaseViewerActivity(), ViewPager.OnPageChangeListener, 
                 getCurrentMedia()[mPos] = this
             }
 
+            getCurrentPhotoFragment()?.updateMediaPath(it)
             refreshMenuItems()
             callback?.invoke()
         }
@@ -1309,6 +1310,7 @@ class ViewPagerActivity : BaseViewerActivity(), ViewPager.OnPageChangeListener, 
                 name = it.getFilenameFromPath()
             }
 
+            getCurrentPhotoFragment()?.updateMediaPath(it)
             ensureBackgroundThread {
                 updateDBMediaPath(oldPath, it)
             }

@@ -65,6 +65,7 @@ import org.fossify.commons.extensions.beVisible
 import org.fossify.commons.extensions.beVisibleIf
 import org.fossify.commons.extensions.fadeIn
 import org.fossify.commons.extensions.fadeOut
+import org.fossify.commons.extensions.getFilenameFromPath
 import org.fossify.commons.extensions.getProperBackgroundColor
 import org.fossify.commons.extensions.getProperTextColor
 import org.fossify.commons.extensions.getRealPathFromURI
@@ -276,6 +277,21 @@ class PhotoFragment : ViewPagerFragment() {
         // }
 
         return mView
+    }
+
+    fun updateMediaPath(path: String) {
+        if (!mWasInit) return
+        mMedium.path = path
+        mMedium.name = path.getFilenameFromPath()
+        if (!mOriginalPath.startsWith("content://")) mOriginalPath = path
+
+        // A completed read and its player still refer to the previous URI, even when Medium is shared.
+        stopMotionPhoto()
+        motionRead = null
+        motionPlayer = null
+        binding.motionPlay.setOnClickListener(null)
+        binding.motionPlay.beGone()
+        checkMotionPhoto()
     }
 
     private fun checkMotionPhoto() {
