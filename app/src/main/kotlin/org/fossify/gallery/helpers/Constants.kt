@@ -59,7 +59,6 @@ const val HIDE_EXTENDED_DETAILS = "hide_extended_details"
 const val ALLOW_INSTANT_CHANGE = "allow_instant_change"
 const val WAS_NEW_APP_SHOWN = "was_new_app_shown_clock"
 const val LAST_FILEPICKER_PATH = "last_filepicker_path"
-const val LAST_COPY_PATH = "last_copy_path"
 const val TEMP_SKIP_DELETE_CONFIRMATION = "temp_skip_delete_confirmation"
 const val TEMP_SKIP_RECYCLE_BIN = "temp_skip_recycle_bin"
 const val BOTTOM_ACTIONS = "bottom_actions"
@@ -140,7 +139,6 @@ const val MAX_CLOSE_DOWN_GESTURE_DURATION = 300
 const val MAX_ZOOM_EQUALITY_TOLERANCE = 0.01
 const val DRAG_THRESHOLD = 8
 const val MONTH_MILLISECONDS = MONTH_SECONDS * 1000L
-const val MIN_SKIP_LENGTH = 2000
 const val HIDE_SYSTEM_UI_DELAY = 500L
 const val MAX_PRINT_SIDE_SIZE = 4096
 const val FAST_FORWARD_VIDEO_MS = 10000
@@ -187,9 +185,6 @@ const val EXT_LAST_MODIFIED = 16
 const val EXT_DATE_TAKEN = 32
 const val EXT_CAMERA_MODEL = 64
 const val EXT_EXIF_PROPERTIES = 128
-const val EXT_DURATION = 256
-const val EXT_ARTIST = 512
-const val EXT_ALBUM = 1024
 const val EXT_GPS = 2048
 
 // media types

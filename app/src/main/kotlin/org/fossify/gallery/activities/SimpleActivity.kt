@@ -4,13 +4,11 @@ import android.database.ContentObserver
 import android.net.Uri
 import android.provider.MediaStore.Images
 import android.provider.MediaStore.Video
-import android.view.WindowManager
 import androidx.appcompat.app.AlertDialog
 import org.fossify.commons.activities.BaseSimpleActivity
 import org.fossify.commons.dialogs.FilePickerDialog
 import org.fossify.commons.extensions.*
 import org.fossify.commons.helpers.ensureBackgroundThread
-import org.fossify.commons.helpers.isPiePlus
 import org.fossify.gallery.R
 import org.fossify.gallery.dialogs.StoragePermissionRequiredDialog
 import org.fossify.gallery.extensions.addPathToDB
@@ -60,20 +58,6 @@ open class SimpleActivity : BaseSimpleActivity() {
     override fun getAppLauncherName() = getString(R.string.app_launcher_name)
 
     override fun getRepositoryName() = "Gallery"
-
-    protected fun checkNotchSupport() {
-        if (isPiePlus()) {
-            val cutoutMode = when {
-                config.showNotch -> WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES
-                else -> WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_NEVER
-            }
-
-            window.attributes.layoutInDisplayCutoutMode = cutoutMode
-            if (config.showNotch) {
-                window.addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS)
-            }
-        }
-    }
 
     protected fun registerFileUpdateListener() {
         try {
