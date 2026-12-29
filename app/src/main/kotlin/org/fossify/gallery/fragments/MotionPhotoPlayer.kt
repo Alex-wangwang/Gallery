@@ -9,6 +9,7 @@ import android.view.MotionEvent
 import android.view.TextureView
 import android.view.ViewConfiguration
 import android.widget.FrameLayout
+import androidx.core.view.doOnLayout
 import androidx.core.view.isVisible
 import androidx.media3.common.AudioAttributes
 import androidx.media3.common.C
@@ -33,8 +34,14 @@ import java.io.EOFException
 import kotlin.math.abs
 import kotlin.math.roundToInt
 
+private const val HALF_TURN_DEGREES = 180
+
 /** Exists only for a motion photo. The original image and its zoom state stay underneath the clip. */
-internal class MotionPhotoPlayer(private val binding: PagerPhotoItemBinding, private val photo: MotionPhoto) {
+internal class MotionPhotoPlayer(
+    private val binding: PagerPhotoItemBinding,
+    private val photo: MotionPhoto,
+    private val getRotationDegrees: () -> Int,
+) {
     private val context = binding.root.context
     private val touchSlop = ViewConfiguration.get(context).scaledTouchSlop
     private var downX = 0f
@@ -72,7 +79,12 @@ internal class MotionPhotoPlayer(private val binding: PagerPhotoItemBinding, pri
     private fun play() {
         binding.root.removeCallbacks(holdToPlay)
         if (player != null || !binding.root.isShown) return
-        val surface = TextureView(context).apply { isOpaque = false }
+        val rotationDegrees = getRotationDegrees()
+        val surface = TextureView(context).apply {
+            isOpaque = false
+            alpha = 0f
+            rotation = rotationDegrees.toFloat()
+        }
         binding.motionOverlay.apply {
             addView(surface)
             isVisible = true
@@ -87,23 +99,41 @@ internal class MotionPhotoPlayer(private val binding: PagerPhotoItemBinding, pri
             setAudioAttributes(AudioAttributes.DEFAULT, !muted)
             setVideoTextureView(surface)
             addListener(object : Player.Listener {
+                private var videoSizeKnown = false
+                private var firstFrameRendered = false
+
                 override fun onVideoSizeChanged(videoSize: VideoSize) {
                     if (player !== current || videoSize.width == 0 || videoSize.height == 0) return
                     val width = videoSize.width * videoSize.pixelWidthHeightRatio
-                    val scale = minOf(binding.root.width / width, binding.root.height.toFloat() / videoSize.height)
+                    val quarterTurn = rotationDegrees % HALF_TURN_DEGREES != 0
+                    val availableWidth = if (quarterTurn) binding.root.height else binding.root.width
+                    val availableHeight = if (quarterTurn) binding.root.width else binding.root.height
+                    val scale = minOf(availableWidth / width, availableHeight.toFloat() / videoSize.height)
                     surface.layoutParams = FrameLayout.LayoutParams(
                         (width * scale).roundToInt(), (videoSize.height * scale).roundToInt(), Gravity.CENTER
                     )
+                    videoSizeKnown = true
+                    showVideo()
                 }
 
                 override fun onRenderedFirstFrame() {
                     if (player !== current) return
-                    val background = if (context.config.blackBackground) {
-                        Color.BLACK
-                    } else {
-                        context.getProperBackgroundColor()
+                    firstFrameRendered = true
+                    showVideo()
+                }
+
+                private fun showVideo() {
+                    if (!videoSizeKnown || !firstFrameRendered) return
+                    surface.doOnLayout {
+                        if (player !== current) return@doOnLayout
+                        surface.alpha = 1f
+                        val background = if (context.config.blackBackground) {
+                            Color.BLACK
+                        } else {
+                            context.getProperBackgroundColor()
+                        }
+                        binding.motionOverlay.setBackgroundColor(background)
                     }
-                    binding.motionOverlay.setBackgroundColor(background)
                 }
 
                 override fun onPlaybackStateChanged(playbackState: Int) {

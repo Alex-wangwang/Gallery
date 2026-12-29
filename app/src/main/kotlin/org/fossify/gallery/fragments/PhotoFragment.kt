@@ -304,7 +304,7 @@ class PhotoFragment : ViewPagerFragment() {
             val motion = withContext(Dispatchers.IO) {
                 MotionPhoto.read(context, path, allowScan = true)
             } ?: return@launch
-            motionPlayer = MotionPhotoPlayer(binding, motion)
+            motionPlayer = MotionPhotoPlayer(binding, motion) { mCurrentRotationDegrees }
             binding.motionPlay.beVisibleIf(!mIsFullscreen)
         }
     }
@@ -859,6 +859,7 @@ class PhotoFragment : ViewPagerFragment() {
                 }
 
                 override fun onImageRotation(degrees: Int) {
+                    motionPlayer?.stop()
                     val fullRotation = (rotation + degrees) % 360
                     val useWidth = if (fullRotation == 90 || fullRotation == 270) sHeight else sWidth
                     val useHeight = if (fullRotation == 90 || fullRotation == 270) sWidth else sHeight
