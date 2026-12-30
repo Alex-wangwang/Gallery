@@ -65,13 +65,8 @@
     <string name="flip_vertically">垂直翻轉</string>
     <string name="free_aspect_ratio">自由</string>
     <string name="other_aspect_ratio">其他</string>
-    <string name="set_as_wallpaper">設為桌布</string>
-    <string name="set_as_wallpaper_failed">設為桌布失敗</string>
-    <string name="set_as_wallpaper_with">以其他應用程式設為桌布：</string>
     <string name="setting_wallpaper">正在設定桌布…</string>
     <string name="wallpaper_set_successfully">成功設為桌布</string>
-    <string name="portrait_aspect_ratio">直向長寬比</string>
-    <string name="landscape_aspect_ratio">橫向長寬比</string>
     <string name="home_screen">主畫面</string>
     <string name="lock_screen">鎖定畫面</string>
     <string name="home_and_lock_screen">主畫面及鎖定畫面</string>

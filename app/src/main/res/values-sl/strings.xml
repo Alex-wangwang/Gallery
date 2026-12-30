@@ -78,13 +78,8 @@
     <string name="flip_vertically">Zrcali vertikalno</string>
     <string name="free_aspect_ratio">Prosto</string>
     <string name="other_aspect_ratio">Drugo</string>
-    <string name="set_as_wallpaper">Nastavi kot ozadje</string>
-    <string name="set_as_wallpaper_failed">Nastavljanje ozadja ni uspelo</string>
-    <string name="set_as_wallpaper_with">Nastavi kot ozadje z:</string>
     <string name="setting_wallpaper">Nastavljam ozadje…</string>
     <string name="wallpaper_set_successfully">Ozadje uspešno nastavljeno</string>
-    <string name="portrait_aspect_ratio">Pokončno razmerje stranic</string>
-    <string name="landscape_aspect_ratio">Ležeče razmerje stranic</string>
     <string name="home_screen">Domači zaslon</string>
     <string name="lock_screen">Zaklenjen zaslon</string>
     <string name="home_and_lock_screen">Domač in zaklenjen zaslon</string>

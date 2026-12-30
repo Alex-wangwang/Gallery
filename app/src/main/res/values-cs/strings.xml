@@ -88,13 +88,8 @@
     <string name="flip_vertically">Překlopit svisle</string>
     <string name="free_aspect_ratio">Volná</string>
     <string name="other_aspect_ratio">Jiná</string>
-    <string name="set_as_wallpaper">Nastavit jako tapetu</string>
-    <string name="set_as_wallpaper_failed">Nastavení tapety selhalo</string>
-    <string name="set_as_wallpaper_with">Nastavit jako tapetu pomocí:</string>
     <string name="setting_wallpaper">Nastavuje se tapeta…</string>
     <string name="wallpaper_set_successfully">Tapeta byla úspěšně změněna</string>
-    <string name="portrait_aspect_ratio">Poměr stran na výšku</string>
-    <string name="landscape_aspect_ratio">Poměr stran na šířku</string>
     <string name="home_screen">Domovská obrazovka</string>
     <string name="lock_screen">Zamykací obrazovka</string>
     <string name="home_and_lock_screen">Domovská a zamykací obrazovka</string>

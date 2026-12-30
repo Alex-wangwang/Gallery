@@ -66,9 +66,6 @@
     <string name="free_aspect_ratio">D ilelli</string>
     <string name="other_aspect_ratio">nniḍen</string>
     <string name="wallpaper">Tugna n ugdil</string>
-    <string name="set_as_wallpaper">Sbadu am tugna n ugdil</string>
-    <string name="set_as_wallpaper_failed">Asebded am tugna n ugdil ur yeddi ara</string>
-    <string name="set_as_wallpaper_with">Sbadu am tugna n ugdil s:</string>
     <string name="setting_wallpaper">Asbadu n tugna n ugdil…</string>
     <string name="wallpaper_set_successfully">Tugna n ugdil tettwasbedd akken iwata</string>
     <string name="images">Tugniwin</string>
@@ -196,8 +193,6 @@
     <string name="faq_15_text">Tuffirt n usnas tezmer ad tawi arma d 250MB, ad teḍmen asali n tugna s zreb. Ma yella asnas yeṭṭef ugar n tallunt. ahat ad yili d ssebba n wayen i tesɛiḍ n yiferdasen deg tqecwalt n yiḍumman. Ifuyla-a ttweḥsaben deg tiddi n usnas. Tzemreḍ ad tsefḍeḍ taqecwalt n yiḍumman s ulday-ines sakkin ad tekkseḍ akk ifuyla, neɣ seg iɣewwaṛen n usnas. Yal afaylu deg tqecwalt yettwasfeḍ s wudem awurman seld 30 n wussan.</string>
     <string name="faq_16_title">D acu yeḍran d ufaylu akk d ukaram-nni yeffren, ayɣer ur ttwaliɣ ara akk iferdisen yettwaffren?</string>
     <string name="cant_unhide_folder">Ma yella akaram neɣ yiwen seg ikaramen-is imawlan-is yesɛa tanqiḍt send isem-is, anamek-is d akken yețtwaffer yerna ur yezmir ara ad as-ttwakkes tuffra akka. Ilaq ad tekkseḍ tanqiḍt s ubeddel n yisem-is.</string>
-    <string name="portrait_aspect_ratio">Aktassaɣ n tmeẓri s tehri</string>
-    <string name="landscape_aspect_ratio">Aktassaɣ n tmeẓri imeẓri</string>
     <string name="home_screen">Agdil agejdan</string>
     <string name="lock_screen">Sekkeṛ agdil</string>
     <string name="home_and_lock_screen">Agejdan d usekkeṛ n ugdil</string>

@@ -88,13 +88,8 @@
     <string name="flip_vertically">Irauli bertikalki</string>
     <string name="free_aspect_ratio">Askea</string>
     <string name="other_aspect_ratio">Bestelakoa</string>
-    <string name="set_as_wallpaper">Ezarri horma-paper gisa</string>
-    <string name="set_as_wallpaper_failed">Horma-paper gisa ezartzeak huts egin du</string>
-    <string name="set_as_wallpaper_with">Ezarri horma-paper gis honekin:</string>
     <string name="setting_wallpaper">Horma-papera ezartzen…</string>
     <string name="wallpaper_set_successfully">Horma-papera ongi ezarri da</string>
-    <string name="portrait_aspect_ratio">Aspektu-erlazio bertikala</string>
-    <string name="landscape_aspect_ratio">Aspektu-erlazio horizontala</string>
     <string name="home_screen">Hasierako pantaila</string>
     <string name="lock_screen">Blokeatutako pantaila</string>
     <string name="home_and_lock_screen">Hasierako eta blokeatutako pantaila</string>

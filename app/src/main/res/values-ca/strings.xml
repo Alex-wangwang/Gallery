@@ -88,13 +88,8 @@
     <string name="flip_vertically">Inverteix verticalment</string>
     <string name="free_aspect_ratio">Lliure</string>
     <string name="other_aspect_ratio">Altres</string>
-    <string name="set_as_wallpaper">Estableix com a fons de pantalla</string>
-    <string name="set_as_wallpaper_failed">Ha fallat en establir com a fons de pantalla</string>
-    <string name="set_as_wallpaper_with">Estableix com a fons de pantalla amb:</string>
     <string name="setting_wallpaper">S\'està establint el fons de pantalla…</string>
     <string name="wallpaper_set_successfully">El fons de pantalla s\'ha establert correctament</string>
-    <string name="portrait_aspect_ratio">Relació d\'aspecte de retrat</string>
-    <string name="landscape_aspect_ratio">Relació d\'aspecte de paisatge</string>
     <string name="home_screen">Pantalla d\'inici</string>
     <string name="lock_screen">Pantalla de bloqueig</string>
     <string name="home_and_lock_screen">Pantalla d\'inici i de bloqueig</string>

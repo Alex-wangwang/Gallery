@@ -63,13 +63,8 @@
     <string name="flip_vertically">খাড়াখাড়িভাবে ঘোরান</string>
     <string name="free_aspect_ratio">মুক্ত</string>
     <string name="other_aspect_ratio">অন্যান্য</string>
-    <string name="set_as_wallpaper">ওয়ালপেপার হিশেবে সেট করুন</string>
-    <string name="set_as_wallpaper_failed">ওয়ালপেপার সেট করা ব্যর্থ হয়েছে</string>
-    <string name="set_as_wallpaper_with">ওয়ালপেপার সেট করুন:</string>
     <string name="setting_wallpaper">ওয়ালপেপার সেট করা হচ্ছে…</string>
     <string name="wallpaper_set_successfully">সফলভাবে ওয়ালপেপার সেট হয়েছে</string>
-    <string name="portrait_aspect_ratio">খাড়াখারি আকৃতিগত অনুপাত</string>
-    <string name="landscape_aspect_ratio">অবতল আকৃতিগত অনুপাত</string>
     <string name="home_screen">হোম স্ক্রিন</string>
     <string name="lock_screen">লক স্ক্রিন</string>
     <string name="home_and_lock_screen">হোম ও লক স্ক্রিন</string>

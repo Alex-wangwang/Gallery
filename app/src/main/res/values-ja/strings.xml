@@ -76,13 +76,8 @@
     <string name="flip_vertically">垂直方向に反転</string>
     <string name="free_aspect_ratio">任意</string>
     <string name="other_aspect_ratio">その他</string>
-    <string name="set_as_wallpaper">壁紙に設定</string>
-    <string name="set_as_wallpaper_failed">壁紙に設定できませんでした</string>
-    <string name="set_as_wallpaper_with">壁紙に設定:</string>
     <string name="setting_wallpaper">壁紙に設定しています…</string>
     <string name="wallpaper_set_successfully">壁紙を設定しました</string>
-    <string name="portrait_aspect_ratio">縦向きの縦横比</string>
-    <string name="landscape_aspect_ratio">横向きの縦横比</string>
     <string name="home_screen">ホーム画面</string>
     <string name="lock_screen">ロック画面</string>
     <string name="home_and_lock_screen">ホーム画面とロック画面</string>

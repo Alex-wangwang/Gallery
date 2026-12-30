@@ -88,13 +88,8 @@
     <string name="flip_vertically">Tükrözés függőlegesen</string>
     <string name="free_aspect_ratio">Szabad</string>
     <string name="other_aspect_ratio">Egyéb</string>
-    <string name="set_as_wallpaper">Beállítás háttérképként</string>
-    <string name="set_as_wallpaper_failed">A háttérképként beállítás sikertelen</string>
-    <string name="set_as_wallpaper_with">Beállítás háttérképként ezzel:</string>
     <string name="setting_wallpaper">Beállítás háttérképként…</string>
     <string name="wallpaper_set_successfully">Sikeresen beállítva háttérképnek</string>
-    <string name="portrait_aspect_ratio">Álló képarány</string>
-    <string name="landscape_aspect_ratio">Fekvő képarány</string>
     <string name="home_screen">Kezdőképernyő</string>
     <string name="lock_screen">Zárolási képernyő</string>
     <string name="home_and_lock_screen">Kezdő- és zárolási képernyő</string>

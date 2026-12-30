@@ -69,13 +69,8 @@
     <string name="flip_vertically">היפוך אנכי</string>
     <string name="free_aspect_ratio">חופשי</string>
     <string name="other_aspect_ratio">אחר</string>
-    <string name="set_as_wallpaper">הגדרה כתמונת רקע</string>
-    <string name="set_as_wallpaper_failed">נכשלה ההגדרה כתמונת רקע</string>
-    <string name="set_as_wallpaper_with">הגדרה כתמונת רקע באמצעות:</string>
     <string name="setting_wallpaper">תמונת הרקע מוגדרת…</string>
     <string name="wallpaper_set_successfully">תמונת הרקע הוגדרה בהצלחה</string>
-    <string name="portrait_aspect_ratio">יחס הגובה־רוחב במצב אנכי</string>
-    <string name="landscape_aspect_ratio">יחס גובה־רוחב במצב אופקי</string>
     <string name="home_screen">מסך הבית</string>
     <string name="lock_screen">מסך נעילה</string>
     <string name="home_and_lock_screen">מסך הבית ומסך הנעילה</string>

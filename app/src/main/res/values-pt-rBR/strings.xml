@@ -83,13 +83,8 @@
     <string name="flip_vertically">Verticalmente</string>
     <string name="free_aspect_ratio">Livre</string>
     <string name="other_aspect_ratio">Outro</string>
-    <string name="set_as_wallpaper">Definir como plano de fundo</string>
-    <string name="set_as_wallpaper_failed">Falha ao definir como plano de fundo</string>
-    <string name="set_as_wallpaper_with">Definir plano de fundo com:</string>
     <string name="setting_wallpaper">Definindo plano de fundo…</string>
     <string name="wallpaper_set_successfully">plano de fundo definido com sucesso</string>
-    <string name="portrait_aspect_ratio">Proporção de retrato</string>
-    <string name="landscape_aspect_ratio">Proporção de paisagem</string>
     <string name="home_screen">Tela inicial</string>
     <string name="lock_screen">Tela de bloqueio</string>
     <string name="home_and_lock_screen">Tela inicial e de bloqueio</string>

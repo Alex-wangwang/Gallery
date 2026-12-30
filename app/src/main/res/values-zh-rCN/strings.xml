@@ -96,13 +96,8 @@
     <string name="free_aspect_ratio">自由</string>
     <string name="other_aspect_ratio">其他</string>
     <string name="wallpaper">壁纸</string>
-    <string name="set_as_wallpaper">设置为壁纸</string>
-    <string name="set_as_wallpaper_failed">设置壁纸失败</string>
-    <string name="set_as_wallpaper_with">设置壁纸方式：</string>
     <string name="setting_wallpaper">正在设置壁纸…</string>
     <string name="wallpaper_set_successfully">壁纸设置成功</string>
-    <string name="portrait_aspect_ratio">纵向宽高比</string>
-    <string name="landscape_aspect_ratio">横向宽高比</string>
     <string name="home_screen">主屏幕</string>
     <string name="lock_screen">锁定屏幕</string>
     <string name="home_and_lock_screen">主屏幕和锁定屏幕</string>

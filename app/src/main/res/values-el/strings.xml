@@ -88,13 +88,8 @@
     <string name="flip_vertically">Κατακόρυφη περιστροφή</string>
     <string name="free_aspect_ratio">Προσαρμογή</string>
     <string name="other_aspect_ratio">Άλλο</string>
-    <string name="set_as_wallpaper">Εφαρμογή ως ταπετσαρία</string>
-    <string name="set_as_wallpaper_failed">Η εφαρμογή ως ταπετσαρία απέτυχε</string>
-    <string name="set_as_wallpaper_with">Εφαρμογή ως ταπετσαρία με:</string>
     <string name="setting_wallpaper">Εφαρμογή ταπετσαρίας…</string>
     <string name="wallpaper_set_successfully">Η ταπετσαρία εφαρμόστηκε</string>
-    <string name="portrait_aspect_ratio">Αναλογία κατακόρυφης προβολής</string>
-    <string name="landscape_aspect_ratio">Αναλογία οριζόντιας προβολής</string>
     <string name="home_screen">Αρχική οθόνη</string>
     <string name="lock_screen">Οθόνη κλειδώματος</string>
     <string name="home_and_lock_screen">Αρχική και Οθόνη Κλειδώματος</string>

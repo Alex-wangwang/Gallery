@@ -63,13 +63,8 @@
     <string name="flip_vertically">세로 뒤집기</string>
     <string name="free_aspect_ratio">자유</string>
     <string name="other_aspect_ratio">기타</string>
-    <string name="set_as_wallpaper">배경화면으로 설정</string>
-    <string name="set_as_wallpaper_failed">배경화면 설정 실패</string>
-    <string name="set_as_wallpaper_with">배경화면으로 설정하기:</string>
     <string name="setting_wallpaper">배경화면 설정 중…</string>
     <string name="wallpaper_set_successfully">배경화면 설정 완료</string>
-    <string name="portrait_aspect_ratio">세로보기 비율</string>
-    <string name="landscape_aspect_ratio">가로보기 비율</string>
     <string name="home_screen">홈 화면</string>
     <string name="lock_screen">잠금화면</string>
     <string name="home_and_lock_screen">홈 화면과 잠금화면</string>

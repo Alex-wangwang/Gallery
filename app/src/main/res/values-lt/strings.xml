@@ -51,13 +51,8 @@
     <string name="flip">Apversti</string>
     <string name="flip_horizontally">Apversti horizontaliai</string>
     <string name="flip_vertically">Apversti vertikaliai</string>
-    <string name="set_as_wallpaper">Nustatyti kaip darbalaukio foną</string>
-    <string name="set_as_wallpaper_failed">Nustatyti darbalaukio fono nepavyko</string>
-    <string name="set_as_wallpaper_with">Nustatyti kaip darbalaukio paveikslėlį su:</string>
     <string name="setting_wallpaper">Nustatomas darbalaukio paveikslėlis…</string>
     <string name="wallpaper_set_successfully">Darbalaukio foną nustatyti pavyko</string>
-    <string name="portrait_aspect_ratio">Portreto formato santykis</string>
-    <string name="landscape_aspect_ratio">Peizažo formato santykis</string>
     <string name="home_screen">Pagrindinis ekranas</string>
     <string name="lock_screen">Užrakto ekranas</string>
     <string name="home_and_lock_screen">Pagrindinis ir užrakto ekranas</string>

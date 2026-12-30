@@ -73,13 +73,8 @@
     <string name="flip_vertically">Заврти вертикално</string>
     <string name="free_aspect_ratio">Слободна пропорција</string>
     <string name="other_aspect_ratio">Друга пропорција</string>
-    <string name="set_as_wallpaper">Подеси као позадину</string>
-    <string name="set_as_wallpaper_failed">Подешавање позадине неуспешно</string>
-    <string name="set_as_wallpaper_with">Подеси као позадину са:</string>
     <string name="setting_wallpaper">Подешавам позадину…</string>
     <string name="wallpaper_set_successfully">Позадина је успешно подешена</string>
-    <string name="portrait_aspect_ratio">Пропорција портрета</string>
-    <string name="landscape_aspect_ratio">Пропорција пејзажа</string>
     <string name="home_screen">Почетни екран</string>
     <string name="lock_screen">Закључај екран</string>
     <string name="home_and_lock_screen">Почетни и закључани екран</string>

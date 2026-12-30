@@ -88,9 +88,6 @@
     <string name="free_aspect_ratio">સ્વતંત્ર</string>
     <string name="other_aspect_ratio">અન્ય</string>
     <string name="wallpaper">વોલપેપર</string>
-    <string name="set_as_wallpaper">આને વોલપેપર બનાવો</string>
-    <string name="set_as_wallpaper_failed">વોલપેપર બનાવમાં અસફળ</string>
-    <string name="set_as_wallpaper_with">આ અપ્પ થી વોલપેપર બનાવો:</string>
     <string name="setting_wallpaper">વોલપેપર બનાવી રહ્યા છે…</string>
     <string name="wallpaper_set_successfully">વોલપેપર બનાવમાં સફળ</string>
 </resources>

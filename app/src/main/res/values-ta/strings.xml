@@ -71,13 +71,8 @@
     <string name="flip_vertically">செங்குத்தாக புரட்டு</string>
     <string name="free_aspect_ratio">கட்டுப்பாடற்ற</string>
     <string name="other_aspect_ratio">மற்ற</string>
-    <string name="set_as_wallpaper">சுவர்த்தாளாக அமை</string>
-    <string name="set_as_wallpaper_failed">சுவர்த்தாளாக அமைத்தல் தோல்வி</string>
-    <string name="set_as_wallpaper_with">இதனுடன் சுவர்த்தாளாக அமை:</string>
     <string name="setting_wallpaper">சுவர்த்தாள் அமைத்தல்…</string>
     <string name="wallpaper_set_successfully">சுவர்த்தாள் அமைத்தல் வெற்றி</string>
-    <string name="portrait_aspect_ratio">உருவப்பட கூறுவிகிதம்</string>
-    <string name="landscape_aspect_ratio">அகலவாக்கு கூறுவிகிதம்</string>
     <string name="home_screen">முகப்புத் திரை</string>
     <string name="lock_screen">பூட்டுத் திரை</string>
     <string name="home_and_lock_screen">முகப்பு மற்றும் பூட்டுத் திரை</string>

@@ -87,13 +87,8 @@
     <string name="flip_vertically">Verticaal spiegelen</string>
     <string name="free_aspect_ratio">Vrij</string>
     <string name="other_aspect_ratio">Anders</string>
-    <string name="set_as_wallpaper">Als achtergrond instellen</string>
-    <string name="set_as_wallpaper_failed">Achtergrond instellen mislukt</string>
-    <string name="set_as_wallpaper_with">Achtergrond instellen met:</string>
     <string name="setting_wallpaper">Achtergrond instellen…</string>
     <string name="wallpaper_set_successfully">Achtergrond is ingesteld</string>
-    <string name="portrait_aspect_ratio">Beeldverhouding staand</string>
-    <string name="landscape_aspect_ratio">Beeldverhouding liggend</string>
     <string name="home_screen">Startscherm</string>
     <string name="lock_screen">Vergrendelscherm</string>
     <string name="home_and_lock_screen">Start- en vergrendelscherm</string>

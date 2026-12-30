@@ -95,13 +95,8 @@
     <string name="free_aspect_ratio">Dowolne</string>
     <string name="other_aspect_ratio">Inne</string>
     <string name="wallpaper">Tapeta</string>
-    <string name="set_as_wallpaper">Ustaw jako tapetę</string>
-    <string name="set_as_wallpaper_failed">Ustawienie jako tapety nie powiodło się</string>
-    <string name="set_as_wallpaper_with">Ustaw jako tapetę w:</string>
     <string name="setting_wallpaper">Ustawianie tapety…</string>
     <string name="wallpaper_set_successfully">Tapeta została ustawiona</string>
-    <string name="portrait_aspect_ratio">Proporcje ekranu w pionie</string>
-    <string name="landscape_aspect_ratio">Proporcje ekranu w poziomie</string>
     <string name="home_screen">Ekran główny</string>
     <string name="lock_screen">Ekran blokady</string>
     <string name="home_and_lock_screen">Ekran główny i blokady</string>

@@ -86,13 +86,8 @@
     <string name="flip_vertically">Вертикално обръщане</string>
     <string name="free_aspect_ratio">Свободно</string>
     <string name="other_aspect_ratio">Друго</string>
-    <string name="set_as_wallpaper">Задаване като тапет</string>
-    <string name="set_as_wallpaper_failed">Неуспешно задаване като тапет</string>
-    <string name="set_as_wallpaper_with">Задаване като тапет от:</string>
     <string name="setting_wallpaper">Задаване на тапет…</string>
     <string name="wallpaper_set_successfully">Тапетът е зададен</string>
-    <string name="portrait_aspect_ratio">Портретен изглед</string>
-    <string name="landscape_aspect_ratio">Пейзажен изглед</string>
     <string name="home_screen">Начален екран</string>
     <string name="lock_screen">Заключен екран</string>
     <string name="home_and_lock_screen">Начален и заключен екран</string>

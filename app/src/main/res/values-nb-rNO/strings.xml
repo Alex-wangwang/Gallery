@@ -87,13 +87,8 @@
     <string name="flip_vertically">Speilvend vertikalt</string>
     <string name="free_aspect_ratio">Fri</string>
     <string name="other_aspect_ratio">Annen</string>
-    <string name="set_as_wallpaper">Sett som bakgrunnsbilde</string>
-    <string name="set_as_wallpaper_failed">Å sette som bakgrunnsbilde feilet</string>
-    <string name="set_as_wallpaper_with">Sett som bakgrunnsbilde med:</string>
     <string name="setting_wallpaper">Stiller inn bakgrunnsbilde…</string>
     <string name="wallpaper_set_successfully">Bakgrunnsbilde vellykket stilt inn</string>
-    <string name="portrait_aspect_ratio">Portrett-sideforhold</string>
-    <string name="landscape_aspect_ratio">Landskap-sideforhold</string>
     <string name="home_screen">Startskjerm</string>
     <string name="lock_screen">Låseskjerm</string>
     <string name="home_and_lock_screen">Start- og låseskjerm</string>

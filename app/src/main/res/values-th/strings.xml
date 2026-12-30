@@ -94,13 +94,8 @@
     <string name="free_aspect_ratio">อิสระ</string>
     <string name="other_aspect_ratio">อื่น ๆ</string>
     <string name="wallpaper">วอลเปเปอร์</string>
-    <string name="set_as_wallpaper">ตั้งเป็นวอลเปเปอร์</string>
-    <string name="set_as_wallpaper_failed">ตั้งเป็นวอลเปเปอร์ล้มเหลว</string>
-    <string name="set_as_wallpaper_with">ตั้งเป็นวอลเปเปอร์ด้วย:</string>
     <string name="setting_wallpaper">กำลังตั้งวอลเปเปอร์…</string>
     <string name="wallpaper_set_successfully">ตั้งวอลเปเปอร์สำเร็จแล้ว</string>
-    <string name="portrait_aspect_ratio">อัตราส่วนภาพแนวตั้ง</string>
-    <string name="landscape_aspect_ratio">อัตราส่วนภาพแนวนอน</string>
     <string name="home_screen">หน้าจอหลัก</string>
     <string name="lock_screen">หน้าจอล็อก</string>
     <string name="home_and_lock_screen">หน้าจอหลักและหน้าจอล็อก</string>

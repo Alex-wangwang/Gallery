@@ -92,13 +92,8 @@
     <string name="free_aspect_ratio">Libero</string>
     <string name="other_aspect_ratio">Altro</string>
     <string name="wallpaper">Sfondo</string>
-    <string name="set_as_wallpaper">Imposta come sfondo</string>
-    <string name="set_as_wallpaper_failed">Impostazione sfondo non riuscita</string>
-    <string name="set_as_wallpaper_with">Imposta come sfondo con:</string>
     <string name="setting_wallpaper">Impostazione sfondo…</string>
     <string name="wallpaper_set_successfully">Sfondo impostato correttamente</string>
-    <string name="portrait_aspect_ratio">Proporzioni ritratto</string>
-    <string name="landscape_aspect_ratio">Rapporto d\'aspetto orizzontale</string>
     <string name="home_screen">Schermata principale</string>
     <string name="lock_screen">Schermata di blocco</string>
     <string name="home_and_lock_screen">Entrambe le schermate</string>

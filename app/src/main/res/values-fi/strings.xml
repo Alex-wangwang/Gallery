@@ -88,13 +88,8 @@
     <string name="flip_vertically">Käännä pystysuoraan</string>
     <string name="free_aspect_ratio">Vapaa</string>
     <string name="other_aspect_ratio">Muu</string>
-    <string name="set_as_wallpaper">Aseta taustakuvaksi</string>
-    <string name="set_as_wallpaper_failed">Taustakuvan asetus epäonnistui</string>
-    <string name="set_as_wallpaper_with">Aseta taustakuvaksi sovelluksella:</string>
     <string name="setting_wallpaper">Asetetaan taustakuvaa…</string>
     <string name="wallpaper_set_successfully">Taustakuva asetettu onnistuneesti</string>
-    <string name="portrait_aspect_ratio">Kuvasuhde pystyssä</string>
-    <string name="landscape_aspect_ratio">Kuvasuhde vaakatasossa</string>
     <string name="home_screen">Aloitusnäyttö</string>
     <string name="lock_screen">Lukitusnäyttö</string>
     <string name="home_and_lock_screen">Aloitusnäyttö ja lukitusnäyttö</string>

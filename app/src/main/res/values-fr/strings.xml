@@ -89,13 +89,8 @@
     <string name="free_aspect_ratio">Libre</string>
     <string name="other_aspect_ratio">Autre</string>
     <string name="wallpaper">Fond d\'écran</string>
-    <string name="set_as_wallpaper">Définir comme fond d\'écran</string>
-    <string name="set_as_wallpaper_failed">Échec de la définition en tant que fond d\'écran</string>
-    <string name="set_as_wallpaper_with">Définir comme fond d\'écran avec :</string>
     <string name="setting_wallpaper">Modification du fond d\'écran en cours…</string>
     <string name="wallpaper_set_successfully">Fond d\'écran défini avec succès</string>
-    <string name="portrait_aspect_ratio">Rapport d\'affichage portrait</string>
-    <string name="landscape_aspect_ratio">Rapport d\'affichage paysage</string>
     <string name="home_screen">Écran d\'accueil</string>
     <string name="lock_screen">Écran de déverrouillage</string>
     <string name="home_and_lock_screen">Écran d\'accueil et écran de déverrouillage</string>

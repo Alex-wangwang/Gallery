@@ -93,13 +93,8 @@
     <string name="free_aspect_ratio">Serbest</string>
     <string name="other_aspect_ratio">Diğer</string>
     <string name="wallpaper">Duvar kağıdı</string>
-    <string name="set_as_wallpaper">Duvar kağıdı olarak ayarla</string>
-    <string name="set_as_wallpaper_failed">Duvar kağıdı olarak ayarlanmadı</string>
-    <string name="set_as_wallpaper_with">Şununla duvar kağıdı olarak ayarla:</string>
     <string name="setting_wallpaper">Duvar kağıdı ayarlanıyor…</string>
     <string name="wallpaper_set_successfully">Duvar kağıdı başarıyla ayarlandı</string>
-    <string name="portrait_aspect_ratio">Dikey en boy oranı</string>
-    <string name="landscape_aspect_ratio">Yatay en boy oranı</string>
     <string name="home_screen">Ana ekran</string>
     <string name="lock_screen">Kilit ekranı</string>
     <string name="home_and_lock_screen">Ana ve kilit ekranı</string>

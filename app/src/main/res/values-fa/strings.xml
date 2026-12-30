@@ -127,9 +127,6 @@
     <string name="wallpaper">پس‌زمینه</string>
     <string name="free_aspect_ratio">آزاد</string>
     <string name="other_aspect_ratio">غیره</string>
-    <string name="set_as_wallpaper">تنظیم به عنوان پس‌زمینه</string>
-    <string name="set_as_wallpaper_failed">تنظیم به عنوان پس‌زمینه انجام نشد</string>
-    <string name="set_as_wallpaper_with">تنظیم به عنوان پس‌زمینه با:</string>
     <string name="force_landscape_reverse">اجبار به افقی (معکوس)</string>
     <plurals name="restore_confirmation">
         <item quantity="one">آیا مطمئن هستید که می‌خواهید %d فایل را بازیابی کنید؟</item>
@@ -140,8 +137,6 @@
     <string name="unknown_file_location">مکان فایل ناشناخته است</string>
     <string name="overwrite_original">بازنویسی فایل اصلی</string>
     <string name="error_saving_file">امکان بازنویسی فایل مبدأ وجود نداشت</string>
-    <string name="portrait_aspect_ratio">نسبت‌تصویر عمودی</string>
-    <string name="landscape_aspect_ratio">نسبت‌تصویر افقی</string>
     <string name="slideshow_ended">اسلایدشو به پایان رسید</string>
     <string name="no_media_for_slideshow">هیچ رسانه‌ای برای اسلایدشو یافت نشد</string>
     <string name="group_direct_subfolders">گروه‌بندی زیرپوشه‌های مستقیم</string>

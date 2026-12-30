@@ -84,13 +84,8 @@
     <string name="free_aspect_ratio">Tự do</string>
     <string name="other_aspect_ratio">Khác</string>
     <string name="wallpaper">Hình nền</string>
-    <string name="set_as_wallpaper">Cài làm hình nền</string>
-    <string name="set_as_wallpaper_failed">Cài làm hình nền không thành công</string>
-    <string name="set_as_wallpaper_with">Cài làm hình nền bằng:</string>
     <string name="setting_wallpaper">Đang cài hình nền…</string>
     <string name="wallpaper_set_successfully">Cài hình nền thành công</string>
-    <string name="portrait_aspect_ratio">Tỷ lệ khung hình dọc</string>
-    <string name="landscape_aspect_ratio">Tỷ lệ khung hình ngang</string>
     <string name="home_screen">Màn hình chính</string>
     <string name="lock_screen">Màn hình khóa</string>
     <string name="home_and_lock_screen">Màn hình chính và khóa</string>

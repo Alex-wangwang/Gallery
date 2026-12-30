@@ -55,9 +55,6 @@
     <string name="flip_horizontally">Cildroi\'n llorweddol</string>
     <string name="other_aspect_ratio">Arall</string>
     <string name="wallpaper">Papur wal</string>
-    <string name="set_as_wallpaper">Gosod fel papur wal</string>
-    <string name="set_as_wallpaper_failed">Wedi methu gosod fel papur wal</string>
-    <string name="set_as_wallpaper_with">Gosod fel papur wal gyda:</string>
     <string name="setting_wallpaper">Yn gosod y papur wal…</string>
     <string name="group_by">Grwpio yn ôl</string>
     <string name="no_animation">Dim</string>
@@ -133,8 +130,6 @@
     <string name="thumbnail_spacing">Bylchiad rhwng cryno-luniau</string>
     <string name="unknown_file_location">Lleoliad ffeil anhysbys</string>
     <string name="wallpaper_set_successfully">Wedi gosod y papur wal yn llwyddiannus</string>
-    <string name="portrait_aspect_ratio">Cymhareb agwedd portread</string>
-    <string name="landscape_aspect_ratio">Cymhareb agwedd tirlun</string>
     <string name="screen_rotation_by">Troi cyfryngau sgrin lawn yn ôl</string>
     <string name="exclude_folder_parent">Eithrio rhiant yn hytrach?</string>
     <string name="animate_gifs">Animeiddio GIFs mewn cryno-luniau</string>

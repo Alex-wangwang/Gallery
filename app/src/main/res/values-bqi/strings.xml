@@ -66,12 +66,8 @@
     <string name="free_aspect_ratio">آزاڌ</string>
     <string name="other_aspect_ratio">غیره</string>
     <string name="wallpaper">پس زمینه</string>
-    <string name="set_as_wallpaper">سامووݩ و عونوان پس زمینه</string>
-    <string name="set_as_wallpaper_failed">سامووݩ و عونوان پس زمینه ٱنجوم نوابی</string>
-    <string name="set_as_wallpaper_with">سامووݩ و عونوان پس زمینه وا:</string>
     <string name="setting_wallpaper">هونی و عونوان پس زمینه سامووݩ اکونه…</string>
     <string name="wallpaper_set_successfully">پس زمینه و خۊوی سامووݩ داڌه وابی</string>
-    <string name="portrait_aspect_ratio">نسبت شؽوات پورتره</string>
     <string name="home_screen">بلگه ٱسلی</string>
     <string name="lock_screen">بلگه چفت</string>
     <string name="home_and_lock_screen">بلگه یل ٱسلی وو چفت</string>

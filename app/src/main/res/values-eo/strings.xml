@@ -83,11 +83,9 @@
     <string name="transform">Transformi</string>
     <string name="draw">Desegni</string>
     <string name="flip">Renversi</string>
-    <string name="set_as_wallpaper_failed">Malsukcesis difini kiel ekranfono</string>
     <string name="free_aspect_ratio">Libera</string>
     <string name="other_aspect_ratio">Alia</string>
     <string name="wallpaper">Ekranfono</string>
-    <string name="set_as_wallpaper">Difini kiel ekranfono</string>
     <string name="flip_vertically">Renversi vertikale</string>
     <string name="flip_horizontally">Renversi horizontale</string>
     <string name="unknown_file_location">Nekonata dosierloko</string>
@@ -95,8 +93,6 @@
     <string name="rotate_one_eighty">Turni 180°</string>
     <string name="crop">Tondi</string>
     <string name="rotate_left">Turni maldekstre</string>
-    <string name="portrait_aspect_ratio">Vertikala bildformato</string>
-    <string name="set_as_wallpaper_with">Difini kiel ekranfono kun:</string>
     <string name="lock_screen">Ŝlosekrano</string>
     <string name="allow_changing_aspect_ratio">Permesi ŝanĝi bildformaton</string>
     <string name="home_and_lock_screen">Hejma kaj ŝlosa ekranoj</string>
@@ -109,7 +105,6 @@
     <string name="animation">Animacio</string>
     <string name="loop_slideshow">Ripeti bildserion</string>
     <string name="by_last_modified_daily">Laste modifita (tage)</string>
-    <string name="landscape_aspect_ratio">Horizontala bildformato</string>
     <string name="wallpaper_set_successfully">Ekranfono sukcese difinita</string>
     <string name="home_screen">Hejmekrano</string>
     <string name="interval">Intervalo</string>

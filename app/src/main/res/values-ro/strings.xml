@@ -70,13 +70,8 @@
     <string name="flip_vertically">Flip vertical</string>
     <string name="free_aspect_ratio">Liber</string>
     <string name="other_aspect_ratio">Altele</string>
-    <string name="set_as_wallpaper">Setează ca imagine de fundal</string>
-    <string name="set_as_wallpaper_failed">Setarea ca imagine de fundal a eşuat</string>
-    <string name="set_as_wallpaper_with">Setează ca imagine de fundal cu:</string>
     <string name="setting_wallpaper">Setarea imaginii de fundal…</string>
     <string name="wallpaper_set_successfully">Imagine de fundal setată cu succes</string>
-    <string name="portrait_aspect_ratio">Raport de aspect portret</string>
-    <string name="landscape_aspect_ratio">Raport de aspect peisaj</string>
     <string name="home_screen">Ecranul de pornire</string>
     <string name="lock_screen">Ecranul de blocare</string>
     <string name="home_and_lock_screen">Ecranul de pornire și de blocare</string>

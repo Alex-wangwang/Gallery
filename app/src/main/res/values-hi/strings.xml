@@ -43,14 +43,11 @@
     <string name="rotate_right">दाएं घुमाएं</string>
     <string name="crop">काटना</string>
     <string name="draw">ड्रा</string>
-    <string name="set_as_wallpaper">वॉलपेपर के रूप में सेट</string>
     <string name="rotate_one_eighty">180º तक घुमाएँ</string>
-    <string name="set_as_wallpaper_failed">वॉलपेपर के रूप में सेटिंग विफल रही</string>
     <string name="home_and_lock_screen">होम और लॉक स्क्रीन</string>
     <string name="slideshow">स्लाइड शो</string>
     <string name="invalid_image_path">अमान्य छवि पथ</string>
     <string name="flip_vertically">ऊर्ध्वाधर रूप से पलटें</string>
-    <string name="set_as_wallpaper_with">इसके साथ वॉलपेपर के रूप में सेट करें:</string>
     <string name="transform">परिवर्तन</string>
     <string name="setting_wallpaper">वॉलपेपर सेट किया जा रहा है…</string>
     <string name="image_editing_failed">छवि संपादन विफल</string>
@@ -176,8 +173,6 @@
     <string name="flip">पलटें</string>
     <string name="flip_horizontally">क्षैतिज रूप से पलटें</string>
     <string name="free_aspect_ratio">मुक्त</string>
-    <string name="portrait_aspect_ratio">पोर्ट्रेट पहलू अनुपात</string>
-    <string name="landscape_aspect_ratio">लैंडस्केप पहलू अनुपात</string>
     <string name="home_screen">होम स्क्रीन</string>
     <string name="lock_screen">लॉक स्क्रीन</string>
     <string name="by_last_modified_daily">अंतिम बार संशोधित (दैनिक)</string>
