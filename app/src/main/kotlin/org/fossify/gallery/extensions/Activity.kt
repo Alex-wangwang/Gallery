@@ -46,7 +46,14 @@ import org.fossify.gallery.dialogs.ResizeWithPathDialog
 import org.fossify.gallery.helpers.DIRECTORY
 import org.fossify.gallery.helpers.RECYCLE_BIN
 import org.fossify.gallery.helpers.TEMP_FOLDER_NAME
+import org.fossify.gallery.helpers.TYPE_GIFS
+import org.fossify.gallery.helpers.TYPE_IMAGES
+import org.fossify.gallery.helpers.TYPE_PORTRAITS
+import org.fossify.gallery.helpers.TYPE_RAWS
+import org.fossify.gallery.helpers.TYPE_SVGS
+import org.fossify.gallery.helpers.TYPE_VIDEOS
 import org.fossify.gallery.models.DateTaken
+import org.fossify.gallery.models.Medium
 import java.io.*
 import java.text.SimpleDateFormat
 import java.util.Locale
@@ -374,11 +381,12 @@ fun BaseSimpleActivity.movePathsInRecycleBin(paths: ArrayList<String>, callback:
                     out?.flush()
 
                     if (fileDocument.getItemSize(true) == copiedSize && getDoesFilePathExist(destination)) {
-                        mediaDB.updateDeleted("$RECYCLE_BIN$source", System.currentTimeMillis(), source)
+                        recordRecycledFile(source, copiedSize, fileDocument.lastModified())
                         pathsCnt--
                     }
                 } catch (e: Exception) {
                     showErrorToast(e)
+                    callback?.invoke(false)
                     return@ensureBackgroundThread
                 } finally {
                     inputStream?.close()
@@ -390,7 +398,7 @@ fun BaseSimpleActivity.movePathsInRecycleBin(paths: ArrayList<String>, callback:
                 val lastModified = file.lastModified()
                 try {
                     if (file.copyRecursively(internalFile, true)) {
-                        mediaDB.updateDeleted("$RECYCLE_BIN$source", System.currentTimeMillis(), source)
+                        recordRecycledFile(source, internalFile.length(), lastModified)
                         pathsCnt--
 
                         if (config.keepLastModified && lastModified != 0L) {
@@ -399,12 +407,41 @@ fun BaseSimpleActivity.movePathsInRecycleBin(paths: ArrayList<String>, callback:
                     }
                 } catch (e: Exception) {
                     showErrorToast(e)
+                    callback?.invoke(false)
                     return@ensureBackgroundThread
                 }
             }
         }
         callback?.invoke(pathsCnt == 0)
     }
+}
+
+private fun BaseSimpleActivity.recordRecycledFile(source: String, size: Long, lastModified: Long) {
+    val type = when {
+        source.isVideoFast() -> TYPE_VIDEOS
+        source.isGif() -> TYPE_GIFS
+        source.isRawFast() -> TYPE_RAWS
+        source.isSvg() -> TYPE_SVGS
+        source.isPortrait() -> TYPE_PORTRAITS
+        else -> TYPE_IMAGES
+    }
+    val medium = Medium(
+        id = null,
+        name = source.getFilenameFromPath(),
+        path = source,
+        parentPath = source.getParentPath(),
+        modified = lastModified,
+        taken = lastModified,
+        size = size,
+        type = type,
+        videoDuration = if (type == TYPE_VIDEOS) getDuration(source) ?: 0 else 0,
+        isFavorite = favoritesDB.isFavorite(source),
+        deletedTS = 0L,
+        mediaStoreId = 0L
+    )
+    // A displayed file might not have reached the media cache yet.
+    // Persist its recovery record before deleting the source.
+    mediaDB.moveToRecycleBin(medium, "$RECYCLE_BIN$source", System.currentTimeMillis())
 }
 
 fun BaseSimpleActivity.restoreRecycleBinPath(path: String, callback: () -> Unit) {
