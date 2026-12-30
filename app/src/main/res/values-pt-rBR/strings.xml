@@ -67,21 +67,9 @@
     </plurals>
     <string name="images_resized_successfully">Imagens redimensionadas com sucesso</string>
     <string name="basic_editor">Editor básico</string>
-    <string name="advanced_editor">Editor avançado</string>
     <string name="rotate">Girar</string>
     <string name="invalid_image_path">Caminho da imagem inválido</string>
-    <string name="invalid_video_path">Caminho do vídeo inválido</string>
     <string name="image_editing_failed">Falha na edição da imagem</string>
-    <string name="video_editing_failed">Falha na edição do vídeo</string>
-    <string name="image_editing_cancelled">Edição da imagem cancelada</string>
-    <string name="video_editing_cancelled">Edição do vídeo cancelada</string>
-    <string name="file_edited_successfully">Arquivo editado com sucesso</string>
-    <string name="image_edited_successfully">Imagem editada com sucesso</string>
-    <string name="video_edited_successfully">Vídeo editado com sucesso</string>
-    <string name="edit_image_with">Editar imagem com:</string>
-    <string name="edit_video_with">Editar vídeo com:</string>
-    <string name="no_image_editor_found">Nenhum editor de imagem encontrado</string>
-    <string name="no_video_editor_found">Nenhum editor de vídeo encontrado</string>
     <string name="unknown_file_location">Localização do arquivo desconhecida</string>
     <string name="error_saving_file">Não foi possível substituir o arquivo original</string>
     <string name="rotate_left">Girar para a esquerda</string>

@@ -66,21 +66,9 @@
     </plurals>
     <string name="images_resized_successfully">Bildergröße erfolgreich geändert</string>
     <string name="basic_editor">Einfacher Editor</string>
-    <string name="advanced_editor">Fortgeschrittener Editor</string>
     <string name="rotate">Drehen</string>
     <string name="invalid_image_path">Ungültiger Dateipfad</string>
-    <string name="invalid_video_path">Ungültiger Videopfad</string>
     <string name="image_editing_failed">Bildbearbeitung fehlgeschlagen</string>
-    <string name="video_editing_failed">Videobearbeitung fehlgeschlagen</string>
-    <string name="image_editing_cancelled">Bildbearbeitung abgebrochen</string>
-    <string name="video_editing_cancelled">Videobearbeitung abgebrochen</string>
-    <string name="file_edited_successfully">Datei erfolgreich bearbeitet</string>
-    <string name="image_edited_successfully">Bild erfolgreich bearbeitet</string>
-    <string name="video_edited_successfully">Video erfolgreich bearbeitet</string>
-    <string name="edit_image_with">Bild bearbeiten mit:</string>
-    <string name="edit_video_with">Video bearbeiten mit:</string>
-    <string name="no_image_editor_found">Keine Bildeditor-App gefunden</string>
-    <string name="no_video_editor_found">Keine Videoeditor-App gefunden</string>
     <string name="unknown_file_location">Unbekannter Dateipfad</string>
     <string name="error_saving_file">Quelldatei konnte nicht überschrieben werden</string>
     <string name="rotate_left">Nach links drehen</string>

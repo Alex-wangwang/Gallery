@@ -60,18 +60,7 @@
     <string name="invalid_values">Vă rugăm să introduceți o rezoluție validă</string>
     <string name="rotate">Rotire</string>
     <string name="invalid_image_path">Calea imaginii este invalidă</string>
-    <string name="invalid_video_path">Calea videoclupui este invalidă</string>
     <string name="image_editing_failed">Editarea imaginii a eșuat</string>
-    <string name="video_editing_failed">Editarea videoclipului a eșuat</string>
-    <string name="image_editing_cancelled">Editarea imaginii a fost anulată</string>
-    <string name="video_editing_cancelled">Editarea videoclipului a fost anulată</string>
-    <string name="file_edited_successfully">Fișier editat cu succes</string>
-    <string name="image_edited_successfully">Imagine editată cu succes</string>
-    <string name="video_edited_successfully">Videoclip editat cu succes</string>
-    <string name="edit_image_with">Editează imaginea cu:</string>
-    <string name="edit_video_with">Editează videoclipul cu:</string>
-    <string name="no_image_editor_found">Nu s-a găsit niciun editor de imagini</string>
-    <string name="no_video_editor_found">Nu a fost găsit niciun editor video</string>
     <string name="unknown_file_location">Locație necunoscută a fișierului</string>
     <string name="error_saving_file">Nu s-a putut suprascrie fișierul sursă</string>
     <string name="rotate_left">Rotire la stânga</string>
@@ -226,7 +215,6 @@
     <string name="transform">Transformă</string>
     <string name="slideshow">Diaporamă</string>
     <string name="draw">Desenare</string>
-    <string name="advanced_editor">Editor avansat</string>
     <string name="flip">Răstoarnă</string>
     <string name="wallpaper">Imagine de fundal</string>
     <string name="interval">Interval</string>

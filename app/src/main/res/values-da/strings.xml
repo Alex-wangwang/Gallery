@@ -68,21 +68,9 @@
     </plurals>
     <string name="images_resized_successfully">Billeder blev skaleret</string>
     <string name="basic_editor">Basal editor</string>
-    <string name="advanced_editor">Avanceret editor</string>
     <string name="rotate">Roter</string>
     <string name="invalid_image_path">Ugyldig billedsti</string>
-    <string name="invalid_video_path">Ugyldig videosti</string>
     <string name="image_editing_failed">Billedredigering mislykkedes</string>
-    <string name="video_editing_failed">Videoredigering mislykkedes</string>
-    <string name="image_editing_cancelled">Billedredigering annulleret</string>
-    <string name="video_editing_cancelled">Videoredigering annulleret</string>
-    <string name="file_edited_successfully">Fil blev redigeret</string>
-    <string name="image_edited_successfully">Billede blev redigeret</string>
-    <string name="video_edited_successfully">Video blev redigeret</string>
-    <string name="edit_image_with">Rediger billede med:</string>
-    <string name="edit_video_with">Rediger video med:</string>
-    <string name="no_image_editor_found">Intet billedredigeringsværktøj fundet</string>
-    <string name="no_video_editor_found">Intet videoredigeringsværktøj fundet</string>
     <string name="unknown_file_location">Ukendt filplacering</string>
     <string name="error_saving_file">Kunne ikke overskrive kildefilen</string>
     <string name="rotate_left">Roter til venstre</string>

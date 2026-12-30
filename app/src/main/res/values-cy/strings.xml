@@ -45,12 +45,6 @@
     <string name="height">Uchder</string>
     <string name="editor">Golygydd</string>
     <string name="basic_editor">Golygydd Syml</string>
-    <string name="advanced_editor">Golygydd Uwch</string>
-    <string name="video_editing_failed">Wedi methu golygu fideo</string>
-    <string name="image_editing_cancelled">Wedi diddymu golygu delwedd</string>
-    <string name="video_editing_cancelled">Wedi diddymu golygu fideo</string>
-    <string name="edit_image_with">Golygu delwedd gyda:</string>
-    <string name="edit_video_with">Golygu fideo gyda:</string>
     <string name="rotate_left">Troi i\'r chwith</string>
     <string name="rotate_right">Troi i\'r dde</string>
     <string name="rotate_one_eighty">Troi 180°</string>
@@ -130,7 +124,6 @@
     <string name="toggle_favorite">Hoffi</string>
     <string name="invalid_image_path">Llwybr delwedd annilys</string>
     <string name="home_and_lock_screen">Sgrin gartref a chlo</string>
-    <string name="invalid_video_path">Llwybr fideo annilys</string>
     <string name="slideshow_ended">Daeth y sleidsioe i ben</string>
     <string name="do_not_group_files">Peidio â grwpio ffeiliau</string>
     <string name="show_thumbnail_video_duration">Dangos hyd fideo</string>
@@ -138,10 +131,6 @@
     <string name="show_highest_quality">Dangos delweddau yn yr ansawdd uchaf posibl</string>
     <string name="mark_favorite_items">Dynodi ffefrynnau</string>
     <string name="thumbnail_spacing">Bylchiad rhwng cryno-luniau</string>
-    <string name="image_edited_successfully">Wedi golygu\'r delwedd yn llwyddiannus</string>
-    <string name="video_edited_successfully">Wedi golygu\'r fideo\'n llwyddiannus</string>
-    <string name="no_image_editor_found">Ni chanfuwyd golygydd delwedd</string>
-    <string name="no_video_editor_found">Ni chanfuwyd golygydd fideo</string>
     <string name="unknown_file_location">Lleoliad ffeil anhysbys</string>
     <string name="wallpaper_set_successfully">Wedi gosod y papur wal yn llwyddiannus</string>
     <string name="portrait_aspect_ratio">Cymhareb agwedd portread</string>
@@ -153,7 +142,6 @@
     <string name="folder_thumbnail_style">Arddull cryno-lun ffolder</string>
     <string name="show_file_count_none">Peidio â dangos cyfanswm ffeiliau</string>
     <string name="failed_to_load_media">Wedi methu â llwytho cyfryngau.</string>
-    <string name="file_edited_successfully">Wedi golygu\'r ffeil yn llwyddiannus</string>
     <string name="group_direct_subfolders">Grwpio is-ffolderi uniongyrchol</string>
     <string name="autoplay_videos">Chwarae fideos yn awtomatig</string>
     <string name="show_notch">Dangos notch os yw ar gael</string>

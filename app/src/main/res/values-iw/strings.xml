@@ -58,18 +58,7 @@
     <string name="editor">עורך</string>
     <string name="rotate">סיבוב</string>
     <string name="invalid_image_path">נתיב תמונה לא חוקי</string>
-    <string name="invalid_video_path">נתיב סרטון לא חוקי</string>
     <string name="image_editing_failed">עריכת התמונה נכשלה</string>
-    <string name="video_editing_failed">עריכת הסרטון נכשלה</string>
-    <string name="image_editing_cancelled">עריכת התמונה בוטלה</string>
-    <string name="video_editing_cancelled">עריכת הסרטון בוטלה</string>
-    <string name="file_edited_successfully">הקובץ נערך בהצלחה</string>
-    <string name="image_edited_successfully">התמונה נערך בהצלחה</string>
-    <string name="video_edited_successfully">הסרטון נערך בהצלחה</string>
-    <string name="edit_image_with">עריכת התמונה באמצעות:</string>
-    <string name="edit_video_with">עריכת הסרטון באמצעות:</string>
-    <string name="no_image_editor_found">לא נמצא עורך תמונות</string>
-    <string name="no_video_editor_found">לא נמצא עורך סרטון</string>
     <string name="unknown_file_location">מיקום קובץ לא ידוע</string>
     <string name="error_saving_file">לא ניתן היה לשנות את קובץ המקור</string>
     <string name="rotate_left">סיבוב שמאלה</string>
@@ -189,7 +178,6 @@
     <string name="playback_speed">מהירות ניגון</string>
     <string name="faq_1_title">כיצד אוכל להפוך את Fossify גלריה לגלריית המכשירים המוגדרים כברירת מחדל?</string>
     <string name="faq_3_title">איך אני יכול לגרום לאלבום להופיע תמיד בראש?</string>
-    <string name="advanced_editor">עורך מתקדם</string>
     <string name="paths_imported_successfully">הנתיבים יובאו בהצלחה</string>
     <string name="media_management_alternative">אם אינך רוצה לעשות זאת, תוכל גם להיכנס להגדרות - אפליקציות - גישה מיוחדת לאפליקציה - אפליקציות ניהול מדיה ולאפשר לאפליקציה הזו לנהל מדיה.</string>
     <string name="alternative_media_access">לחלופין, תוכל לאפשר גישה לקבצי מדיה בלבד. במקרה כזה לא תוכל לעבוד עם קבצים מוסתרים.</string>

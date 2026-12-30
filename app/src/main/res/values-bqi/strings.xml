@@ -19,7 +19,6 @@
     <string name="width">پئنا</string>
     <string name="editor">آلشتگر</string>
     <string name="basic_editor">آلشتگر پایه</string>
-    <string name="advanced_editor">آلشتگر پؽش رئڌه</string>
     <string name="show_all">نشووݩ داڌن موئتویات پوی دوبلگه یل</string>
     <string name="folder_view">آلشت و نما دوبلگه یل</string>
     <string name="show_on_map">نشووݩ داڌن ری نشقه</string>
@@ -52,16 +51,6 @@
     <string name="manage_hidden_folders">دؽوۉداری دوبلگه یل بؽڌاری</string>
     <string name="hidden_folders_placeholder">منی هیچ دوبلگه ای ک وا فایل «‎.nomedia» بیڌار وابیڌه بۊ، نڌارین.</string>
     <string name="image_editing_failed">آلشتکاری شؽوات شکست خرد</string>
-    <string name="video_editing_failed">آلشتکاری ویدیو شکست خرد</string>
-    <string name="image_editing_cancelled">آلشتکاری شؽوات رڌ وابی</string>
-    <string name="video_editing_cancelled">آلشتکاری ویدیو رڌ وابی</string>
-    <string name="file_edited_successfully">فایل و خۊوی آلشتکاری وابی</string>
-    <string name="image_edited_successfully">شؽوات و خۊوی آلشتکاری وابی</string>
-    <string name="video_edited_successfully">ویدیو و خۊوی آلشتکاری وابی</string>
-    <string name="edit_image_with">آلشتکاری شؽوات وا:</string>
-    <string name="edit_video_with">آلشتکاری ویدیو وا:</string>
-    <string name="no_image_editor_found">آلشتگر شؽوات نجۊرست</string>
-    <string name="no_video_editor_found">آلشتگر ویدیو نجۊرست</string>
     <string name="unknown_file_location">جاگه فایل ن دیاری</string>
     <string name="overwrite_original">ری نویسی نوسخه ٱسلی</string>
     <string name="error_saving_file">نترست فایل ٱسلی ن ری نویسی کونه</string>

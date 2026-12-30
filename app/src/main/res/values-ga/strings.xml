@@ -21,13 +21,8 @@
         <item quantity="other">Theip ar athrú méide %d íomhánna</item>
     </plurals>
     <string name="basic_editor">Eagarthóir Bunúsach</string>
-    <string name="advanced_editor">Ard-Eagarthóir</string>
     <string name="rotate">Rothlaigh</string>
     <string name="invalid_image_path">Conair neamhbhailí íomhá</string>
-    <string name="invalid_video_path">Conair neamhbhailí físe</string>
-    <string name="video_editing_cancelled">Eagarthóireacht físe curtha ar ceal</string>
-    <string name="file_edited_successfully">D\' éirigh le heagarthóireachta an chomhaid</string>
-    <string name="image_edited_successfully">D\' éirigh le híomhá a chur in eagar</string>
     <string name="rotate_left">Rothlaigh ar chlé</string>
     <string name="rotate_right">Rothlaigh ar dheis</string>
     <string name="animation">Beochan</string>
@@ -105,13 +100,6 @@
     <string name="images_resized_successfully">D\' éirigh le híomhánna a athrú</string>
     <string name="editor">Eagarthóir</string>
     <string name="image_editing_failed">Theip ar eagarthóireacht íomhánna</string>
-    <string name="video_editing_failed">Theip ar eagarthóireacht físe</string>
-    <string name="image_editing_cancelled">Cealaíodh eagarthóireacht íomhánna</string>
-    <string name="video_edited_successfully">D\' éirigh leis an bhfíseán a chur in eagar</string>
-    <string name="edit_image_with">Cuir íomhá in eagar le:</string>
-    <string name="edit_video_with">Cuir físeán in eagar le:</string>
-    <string name="no_image_editor_found">Níor aimsíodh eagarthóir íomhá ar bith</string>
-    <string name="no_video_editor_found">Níor aimsíodh eagarthóir físe ar bith</string>
     <string name="unknown_file_location">Suíomh anaithnid an chomhaid</string>
     <string name="error_saving_file">Níorbh fhéidir an comhad foinseach a fhorscríobh</string>
     <string name="rotate_one_eighty">Rothlaigh faoi 180º</string>

@@ -70,21 +70,9 @@
     </plurals>
     <string name="images_resized_successfully">Escalado de imaxes correcto</string>
     <string name="basic_editor">Editor básico</string>
-    <string name="advanced_editor">Editor avanzado</string>
     <string name="rotate">Rotar</string>
     <string name="invalid_image_path">Ruta á imaxe non válida</string>
-    <string name="invalid_video_path">Ruta do vídeo non válida</string>
     <string name="image_editing_failed">Fallo na edición da imaxe</string>
-    <string name="video_editing_failed">Produciuse un erro na edición do vídeo</string>
-    <string name="image_editing_cancelled">Cancelouse a edición da imaxe</string>
-    <string name="video_editing_cancelled">Cancelouse a edición do vídeo</string>
-    <string name="file_edited_successfully">Ficheiro editado correctamente</string>
-    <string name="image_edited_successfully">Imaxe editada con éxito</string>
-    <string name="video_edited_successfully">Vídeo editado correctamente</string>
-    <string name="edit_image_with">Editar imaxe con:</string>
-    <string name="edit_video_with">Editalo vídeo con:</string>
-    <string name="no_image_editor_found">Non se atopou ningún editor</string>
-    <string name="no_video_editor_found">Non se atopou ningún editor de vídeo</string>
     <string name="unknown_file_location">Localización do ficheiro descoñecida</string>
     <string name="error_saving_file">Non se puido sobrescribir o ficheiro</string>
     <string name="rotate_left">Virar a esquerda</string>

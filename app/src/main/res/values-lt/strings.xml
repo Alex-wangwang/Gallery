@@ -43,8 +43,6 @@
     <string name="rotate">Sukti</string>
     <string name="invalid_image_path">Netinkamas atvaizdo kelias</string>
     <string name="image_editing_failed">Atvaizdo redagavimas nepavyko</string>
-    <string name="edit_image_with">Redaguoti atvaizdą su:</string>
-    <string name="no_image_editor_found">Nerasta atvaizdų redagavimo programėlės</string>
     <string name="unknown_file_location">Nežinoma bylos vieta</string>
     <string name="error_saving_file">Negalima perrašyti šaltinio bylos</string>
     <string name="rotate_left">Sukti į kairę</string>

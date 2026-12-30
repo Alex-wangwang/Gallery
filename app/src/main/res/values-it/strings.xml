@@ -75,21 +75,9 @@
     </plurals>
     <string name="images_resized_successfully">Immagini ridimensionate con successo</string>
     <string name="basic_editor">Editor di base</string>
-    <string name="advanced_editor">Editor avanzato</string>
     <string name="rotate">Ruota</string>
     <string name="invalid_image_path">Percorso dell\'immagine non valido</string>
-    <string name="invalid_video_path">Percorso del video non valido</string>
     <string name="image_editing_failed">Modifica dell\'immagine fallita</string>
-    <string name="video_editing_failed">Modifica del video fallita</string>
-    <string name="image_editing_cancelled">Modifica dell\'immagine annullata</string>
-    <string name="video_editing_cancelled">Modifica del video annullata</string>
-    <string name="file_edited_successfully">File modificato correttamente</string>
-    <string name="image_edited_successfully">Immagine modificata correttamente</string>
-    <string name="video_edited_successfully">Video modificato correttamente</string>
-    <string name="edit_image_with">Modifica immagine con:</string>
-    <string name="edit_video_with">Modifica video con:</string>
-    <string name="no_image_editor_found">Editor delle immagini non trovato</string>
-    <string name="no_video_editor_found">Editor dei video non trovato</string>
     <string name="unknown_file_location">Posizione del file sconosciuta</string>
     <string name="error_saving_file">Impossibile sovrascrivere il file originale</string>
     <string name="rotate_left">Ruota a sinistra</string>

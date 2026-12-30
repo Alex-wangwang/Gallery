@@ -60,18 +60,7 @@
     <string name="editor">திருத்தி</string>
     <string name="rotate">சுழற்று</string>
     <string name="invalid_image_path">செல்லாத பட பாதை</string>
-    <string name="invalid_video_path">செல்லாத காணொளி பாதை</string>
     <string name="image_editing_failed">படத்திருத்தம் தோல்வி</string>
-    <string name="video_editing_failed">காணொளித்திருத்தம் தோல்வி</string>
-    <string name="image_editing_cancelled">படத்திருத்தம் இரத்து</string>
-    <string name="video_editing_cancelled">காணொளித்திருத்தம் இரத்து</string>
-    <string name="file_edited_successfully">கோப்புத்திருத்தம் வெற்றி</string>
-    <string name="image_edited_successfully">படத்திருத்தம் வெற்றி</string>
-    <string name="video_edited_successfully">காணொளித்திருத்தம் வெற்றி</string>
-    <string name="edit_image_with">படத்தை இதனுடன் திருத்து:</string>
-    <string name="edit_video_with">காணொளியை இதனுடன் திருத்து:</string>
-    <string name="no_image_editor_found">படத்திருத்தி ஏதுமில்லை</string>
-    <string name="no_video_editor_found">காணொளித்திருத்தி ஏதுமில்லை</string>
     <string name="unknown_file_location">அறியப்படாத கோப்பிடம்</string>
     <string name="error_saving_file">மூல கோப்பை மேலெழுத முடியவில்லை</string>
     <string name="rotate_left">இடதில் சுழற்று</string>
@@ -227,7 +216,6 @@
     </plurals>
     <string name="images_resized_successfully">படங்கள் வெற்றிகரமாக மாற்றப்பட்டன</string>
     <string name="basic_editor">அடிப்படைத் திருத்தி</string>
-    <string name="advanced_editor">மேம்பட்ட திருத்தி</string>
     <string name="overwrite_original">அசல் மேலெழுதவும்</string>
     <string name="transform">உருமாற்று</string>
     <string name="crop">செதுக்கு</string>

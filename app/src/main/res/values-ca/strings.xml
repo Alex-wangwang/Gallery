@@ -72,21 +72,9 @@
     </plurals>
     <string name="images_resized_successfully">Les imatges s\'han canviat de mida correctament</string>
     <string name="basic_editor">Editor bàsic</string>
-    <string name="advanced_editor">Editor avançat</string>
     <string name="rotate">Gira</string>
     <string name="invalid_image_path">El camí de la imatge no és vàlid</string>
-    <string name="invalid_video_path">El camí del vídeo no és vàlid</string>
     <string name="image_editing_failed">Ha fallat l\'edició de la imatge</string>
-    <string name="video_editing_failed">Ha fallat l\'edició del vídeo</string>
-    <string name="image_editing_cancelled">S\'ha cancel·lat l\'edició de la imatge</string>
-    <string name="video_editing_cancelled">S\'ha cancel·lat l\'edició del vídeo</string>
-    <string name="file_edited_successfully">El fitxer s\'ha editat correctament</string>
-    <string name="image_edited_successfully">La imatge s\'ha editat correctament</string>
-    <string name="video_edited_successfully">El vídeo s\'ha editat correctament</string>
-    <string name="edit_image_with">Editar la imatge amb:</string>
-    <string name="edit_video_with">Editar el vídeo amb:</string>
-    <string name="no_image_editor_found">No s\'ha trobat cap editor d\'imatges</string>
-    <string name="no_video_editor_found">No s\'ha trobat cap editor de vídeo</string>
     <string name="unknown_file_location">Ubicació desconeguda del fitxer</string>
     <string name="error_saving_file">No s\'ha pogut sobreescriure el fitxer d\'origen</string>
     <string name="rotate_left">Gira a l\'esquerra</string>

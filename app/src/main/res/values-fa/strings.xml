@@ -75,7 +75,6 @@
     <string name="images_resized_successfully">تغییر اندازه‌ٔ تصاویر با موفقیت انجام شد</string>
     <string name="editor">ویرایشگر</string>
     <string name="basic_editor">ویرایشگر پایه</string>
-    <string name="invalid_video_path">مسیر ذخیره‌سازی ویدیو نامعتبر است</string>
     <string name="invalid_image_path">مسیر ذخیره‌سازی تصویر نامعتبر است</string>
     <string name="rotate_left">چرخاندن به چپ</string>
     <string name="flip_horizontally">آینه‌ای کردن افقی</string>
@@ -106,7 +105,6 @@
         <item quantity="other">تغییر اندازهٔ %d تصویر ناموفق بود.</item>
     </plurals>
     <string name="resize_factor_info">تغییر اندازه‌ٔ تصاویر به درصد دلخواه، مقدار باید از ۱۰ تا ۹۰ باشد.</string>
-    <string name="advanced_editor">ویرایشگر پیشرفته</string>
     <string name="rotate">چرخاندن</string>
     <string name="flip">آینه‌ای کردن</string>
     <string name="setting_wallpaper">در حال تنظیم به عنوان پس‌زمینه…</string>
@@ -139,16 +137,6 @@
     </plurals>
     <string name="full_storage_permission_required">گالری Fossify برای نمایش همه عکس‌ها و ویدیوهای شما به دسترسی کامل نیاز دارد. به تنظیمات -&gt; مجوزها -&gt; عکس‌ها و ویدیوها -&gt; اجازه دادن به همه بروید.</string>
     <string name="image_editing_failed">ویرایش تصویر انجام نشد</string>
-    <string name="video_editing_failed">ویرایش ویدیو انجام نشد</string>
-    <string name="image_editing_cancelled">ویرایش تصویر لغو شد</string>
-    <string name="video_editing_cancelled">ویرایش ویدیو لغو شد</string>
-    <string name="file_edited_successfully">فایل با موفقیت ویرایش شد</string>
-    <string name="image_edited_successfully">تصویر با موفقیت ویرایش شد</string>
-    <string name="video_edited_successfully">ویدیو با موفقیت ویرایش شد</string>
-    <string name="edit_image_with">ویرایش تصویر با:</string>
-    <string name="edit_video_with">ویرایش ویدیو با:</string>
-    <string name="no_image_editor_found">هیچ ویرایشگر تصویری یافت نشد</string>
-    <string name="no_video_editor_found">هیچ ویرایشگر ویدیویی یافت نشد</string>
     <string name="unknown_file_location">مکان فایل ناشناخته است</string>
     <string name="overwrite_original">بازنویسی فایل اصلی</string>
     <string name="error_saving_file">امکان بازنویسی فایل مبدأ وجود نداشت</string>

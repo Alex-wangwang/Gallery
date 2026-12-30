@@ -45,12 +45,6 @@
         <item quantity="many">Falha ao redimensionar %d imagens</item>
         <item quantity="other"/>
     </plurals>
-    <string name="video_editing_failed">Falha ao editar o vídeo</string>
-    <string name="file_edited_successfully">Ficheiro editado com sucesso</string>
-    <string name="image_edited_successfully">Imagem editada com sucesso</string>
-    <string name="video_edited_successfully">Vídeo editado com sucesso</string>
-    <string name="no_image_editor_found">Editor de imagem não encontrado</string>
-    <string name="no_video_editor_found">Editor de vídeo não encontrado</string>
     <string name="autoplay_videos">Reproduzir vídeos automaticamente</string>
     <string name="loop_videos">Vídeos em ciclo</string>
     <string name="show_thumbnail_video_duration">Mostrar duração do vídeo</string>
@@ -85,13 +79,8 @@
     <string name="set_as_wallpaper_with">Definir fundo com:</string>
     <string name="add_folder">Adicionar pasta</string>
     <string name="rotate">Rodar</string>
-    <string name="video_editing_cancelled">Edição de vídeo cancelada</string>
     <string name="editor">Editor</string>
-    <string name="image_editing_cancelled">Edição de imagem cancelada</string>
-    <string name="edit_video_with">Editar vídeo com:</string>
     <string name="basic_editor">Editor básico</string>
-    <string name="advanced_editor">Editor avançado</string>
-    <string name="edit_image_with">Editar imagem com:</string>
     <string name="other_aspect_ratio">Outra</string>
     <string name="setting_wallpaper">A definir como fundo de ecrã…</string>
     <string name="wallpaper_set_successfully">Fundo definido com sucesso</string>
@@ -152,7 +141,6 @@
 \n
 \nSe quiseres escondê-las igualmente noutras aplicações, usa a função Hide.</string>
     <string name="resize_factor_info">Redimensionar as imagens por um dada percentagem, o valor deve ser entre 10 e 90.</string>
-    <string name="invalid_video_path">Caminho inválido</string>
     <string name="unknown_file_location">Localização desconhecida</string>
     <string name="hidden_all_files">Tem que conceder o acesso a todos os ficheiros para ver os ficheiros ocultos. Se não o fizer, a aplicação não funcionará corretamente.</string>
     <string name="cant_unhide_folder">Se uma pasta ou alguma das pastas que contêm esta tiver um ponto antes do seu nome, esta pasta está escondida e não pode ser revelada desta forma. Tens que remover o ponto dando um novo nome à pasta.</string>
