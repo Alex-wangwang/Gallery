@@ -34,8 +34,6 @@ abstract class ViewPagerFragment : Fragment() {
 
         fun goToNextItem()
 
-        fun launchViewVideoIntent(path: String)
-
         fun isSlideShowActive(): Boolean
 
         fun isFullScreen(): Boolean

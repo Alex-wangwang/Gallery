@@ -4,19 +4,15 @@
     <string name="edit">Уреди</string>
     <string name="open_camera">Отвори камеру</string>
     <string name="hidden">(скривено)</string>
-    <string name="pin_folder">Закачи фасциклу</string>
     <string name="unpin_folder">Откачи фасциклу</string>
     <string name="pin_to_the_top">Закачи на врх</string>
     <string name="show_all">Прикажи садржај свих фасцикли</string>
-    <string name="all_folders">Све фасцикле</string>
     <string name="folder_view">Пређи на преглед фасцикли</string>
     <string name="other_folder">Друга фасцикла</string>
     <string name="show_on_map">Прикажи на мапи</string>
     <string name="unknown_location">Непозната локација</string>
     <string name="volume">Гласноћа</string>
     <string name="brightness">Осветљење</string>
-    <string name="lock_orientation">Закључај оријентацију</string>
-    <string name="unlock_orientation">Откључај оријентацију</string>
     <string name="change_orientation">Измени оријентацију</string>
     <string name="force_portrait">Форсирај портрет</string>
     <string name="force_landscape">Форсирај пејзаж</string>
@@ -25,12 +21,10 @@
     <string name="fixing">Исправљам…</string>
     <string name="dates_fixed_successfully">Датуми успешно исправљени</string>
     <string name="no_date_takens_found">Нису пронађене вредности датума снимања</string>
-    <string name="share_resized">Подели верзију са промењеном величином</string>
     <string name="switch_to_file_search">Пребаците се на претрагу датотека у свим видљивим фасциклама</string>
     <string name="set_as_default_folder">Постави као подразумевани фолдер</string>
     <string name="unset_as_default_folder">Поништи као подразумевани фолдер</string>
     <string name="reorder_by_dragging">Промените редослед фасцикли превлачењем</string>
-    <string name="reorder_by_dragging_pro">Промените редослед директоријума превлачењем (Про)</string>
     <string name="restore_to_path">Враћање на \'%s\'</string>
     <string name="filter_media">Филтрирај медију</string>
     <string name="images">Слике</string>
@@ -64,11 +58,9 @@
     <string name="invalid_image_path">Неисправна стаза слике</string>
     <string name="image_editing_failed">Измена слике неуспешна</string>
     <string name="unknown_file_location">Непозната локација датотеке</string>
-    <string name="error_saving_file">Не могу да препишем изворну датотеку</string>
     <string name="rotate_left">Ротирај лево</string>
     <string name="rotate_right">Ротирај десно</string>
     <string name="rotate_one_eighty">Ротирај за 180º</string>
-    <string name="flip">Заврти</string>
     <string name="flip_horizontally">Заврти хоризонтално</string>
     <string name="flip_vertically">Заврти вертикално</string>
     <string name="free_aspect_ratio">Слободна пропорција</string>
@@ -81,7 +73,6 @@
     <string name="allow_changing_aspect_ratio">Дозволите промену односа ширине и висине</string>
     <string name="slideshow">Слајдшоу</string>
     <string name="interval">Интервал</string>
-    <string name="include_photos">Садржи слике</string>
     <string name="include_videos">Садржи видео снимке</string>
     <string name="include_gifs">Садржи ГИФове</string>
     <string name="random_order">Насумични редослед</string>
@@ -95,10 +86,8 @@
     <string name="group_by">Групиши према</string>
     <string name="do_not_group_files">Не групиши датотеке</string>
     <string name="by_folder">Фасцикла</string>
-    <string name="by_last_modified">Задње измењено</string>
     <string name="by_last_modified_daily">Последња измена (свакодневно)</string>
     <string name="by_last_modified_monthly">Последња измена (месечно)</string>
-    <string name="by_date_taken">Датум настанка</string>
     <string name="by_date_taken_daily">Датум снимања (дневно)</string>
     <string name="by_date_taken_monthly">Датум снимања (дневно)</string>
     <string name="by_file_type">Тип датотеке</string>
@@ -124,10 +113,8 @@
     <string name="delete_empty_folders">Обриши празне фасцикле након брисања њиховог садржаја</string>
     <string name="allow_photo_gestures">Дозволи контролисање осветљења слика са вертикалним покретима</string>
     <string name="allow_video_gestures">Дозволи контролисање јачине звука видео снимка и осветљења са вертикалним покретима</string>
-    <string name="show_media_count">Прикажи број медија у фасцикли на главном прегледу</string>
     <string name="show_extended_details">Прикажи више детаља преко медија пуштеног преко целог екрана</string>
     <string name="manage_extended_details">Управљај дотатним детаљима</string>
-    <string name="one_finger_zoom">Омогући зумирање једним прстом код медија на целом екрану</string>
     <string name="allow_instant_change">Дозволи брзо мењање медија кликом на стране екрана</string>
     <string name="allow_deep_zooming_images">Дозволи дубоко зумирање слика</string>
     <string name="hide_extended_details">Сакриј додатне детаље када је статусна трака скривена</string>
@@ -146,7 +133,6 @@
     <string name="compromise">Компромис</string>
     <string name="avoid_showing_invalid_files">Не приказуј оштећене датотеке</string>
     <string name="show_image_file_types">Прикажи типове сликовних датотека</string>
-    <string name="allow_zooming_videos">Дозволите зумирање видео снимака двоструким додиром на њих</string>
     <string name="folder_thumbnail_style">Стил сличице директоријума</string>
     <string name="file_thumbnail_style">Стил минијатуре датотеке</string>
     <string name="mark_favorite_items">Означите омиљене ставке</string>
@@ -158,10 +144,7 @@
     <string name="square">Квадрат</string>
     <string name="rounded_corners">Заобљени углови</string>
     <string name="export_favorite_paths">Извезите путање омиљених датотека</string>
-    <string name="media_management_prompt">Да бисте били сигурни да све операције са датотекама раде поуздано, учините ову апликацију апликацијом за управљање медијима у подешавањима уређаја.</string>
     <string name="password_protect_excluded">Заштита лозинком искључена видљивост фасцикле</string>
-    <string name="media_management_manual">Нешто је пошло наопако, идите на Подешавања уређаја – Апликације – Приступ посебним апликацијама – Апликације за управљање медијима и дозволите овој апликацији да управља медијима.</string>
-    <string name="media_management_note">Ако преусмеравање не функционише, идите у Подешавања уређаја - Апликације - Приступ посебним апликацијама - Апликације за управљање медијима и дозволите овој апликацији да управља медијима.</string>
     <string name="media_management_alternative">Ако то не желите да урадите, такође можете да одете у Подешавања свог уређаја - Апликације - Приступ посебним апликацијама - Апликације за управљање медијима и дозволите овој апликацији да управља медијима.</string>
     <string name="alternative_media_access">Алтернативно, можете дозволити приступ само медијским датотекама. У том случају нећете моћи да радите са скривеним датотекама.</string>
     <string name="media_only">Само медији</string>
@@ -213,7 +196,6 @@
     </plurals>
     <string name="exclude_folder_description">Ово ће изузети одабир и његове подфасцикле само из Fossify Gallery-а. Изузетим фасциклама можете управљати у Подешавањима.</string>
     <string name="full_storage_permission_required">Fossify Gallery мора да има потпун приступ да би приказала све ваше слике и видео снимке. Идите у Подешавања &gt; Дозволе &gt; Слике и видео снимци &gt; Дозволи све.</string>
-    <string name="paths_imported_successfully">Путање су успешно увезене</string>
     <string name="no_animation">Нема</string>
     <string name="media_exceeds_device_capabilities">Овај фајл премашује могућности уређаја.</string>
     <string name="keep_screen_on_fullscreen_photos">Одржавај екран укључен док гледате фотографије преко целог екрана</string>

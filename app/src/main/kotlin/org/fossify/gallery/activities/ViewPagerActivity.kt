@@ -4,7 +4,6 @@ import android.animation.Animator
 import android.animation.ValueAnimator
 import android.annotation.SuppressLint
 import android.app.Activity
-import android.content.ActivityNotFoundException
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Intent
@@ -58,11 +57,9 @@ import org.fossify.commons.extensions.getIsPathDirectory
 import org.fossify.commons.extensions.getParentPath
 import org.fossify.commons.extensions.getProperBackgroundColor
 import org.fossify.commons.extensions.getResolution
-import org.fossify.commons.extensions.getUriMimeType
 import org.fossify.commons.extensions.handleDeletePasswordProtection
 import org.fossify.commons.extensions.handleLockedFolderOpening
 import org.fossify.commons.extensions.hasPermission
-import org.fossify.commons.extensions.hideKeyboard
 import org.fossify.commons.extensions.internalStoragePath
 import org.fossify.commons.extensions.isAStorageRootFolder
 import org.fossify.commons.extensions.isExternalStorageManager
@@ -79,7 +76,6 @@ import org.fossify.commons.extensions.rescanPaths
 import org.fossify.commons.extensions.scanPathRecursively
 import org.fossify.commons.extensions.showErrorToast
 import org.fossify.commons.extensions.toast
-import org.fossify.commons.extensions.tryGenericMimeType
 import org.fossify.commons.extensions.updateBrightness
 import org.fossify.commons.extensions.viewBinding
 import org.fossify.commons.helpers.FAVORITES
@@ -147,8 +143,6 @@ import org.fossify.gallery.helpers.BOTTOM_ACTION_TOGGLE_VISIBILITY
 import org.fossify.gallery.helpers.ColorModeHelper
 import org.fossify.gallery.helpers.DefaultPageTransformer
 import org.fossify.gallery.helpers.FadePageTransformer
-import org.fossify.gallery.helpers.GO_TO_NEXT_ITEM
-import org.fossify.gallery.helpers.GO_TO_PREV_ITEM
 import org.fossify.gallery.helpers.HIDE_SYSTEM_UI_DELAY
 import org.fossify.gallery.helpers.IS_VIEW_INTENT
 import org.fossify.gallery.helpers.MAX_PRINT_SIDE_SIZE
@@ -160,8 +154,6 @@ import org.fossify.gallery.helpers.ROTATE_BY_DEVICE_ROTATION
 import org.fossify.gallery.helpers.ROTATE_BY_SYSTEM_SETTING
 import org.fossify.gallery.helpers.SHOW_ALL
 import org.fossify.gallery.helpers.SHOW_FAVORITES
-import org.fossify.gallery.helpers.SHOW_NEXT_ITEM
-import org.fossify.gallery.helpers.SHOW_PREV_ITEM
 import org.fossify.gallery.helpers.SHOW_RECYCLE_BIN
 import org.fossify.gallery.helpers.SKIP_AUTHENTICATION
 import org.fossify.gallery.helpers.SLIDESHOW_ANIMATION_FADE
@@ -186,7 +178,6 @@ import kotlin.math.min
 @Suppress("UNCHECKED_CAST")
 class ViewPagerActivity : BaseViewerActivity(), ViewPager.OnPageChangeListener, ViewPagerFragment.FragmentListener {
     companion object {
-        private const val REQUEST_VIEW_VIDEO = 1
         private const val SAVED_PATH = "current_path"
     }
 
@@ -393,12 +384,6 @@ class ViewPagerActivity : BaseViewerActivity(), ViewPager.OnPageChangeListener, 
             refreshViewPager()
         } else if (requestCode == REQUEST_SET_AS && resultCode == Activity.RESULT_OK) {
             toast(R.string.wallpaper_set_successfully)
-        } else if (requestCode == REQUEST_VIEW_VIDEO && resultCode == Activity.RESULT_OK && resultData != null) {
-            if (resultData.getBooleanExtra(GO_TO_NEXT_ITEM, false)) {
-                goToNextItem()
-            } else if (resultData.getBooleanExtra(GO_TO_PREV_ITEM, false)) {
-                goToPrevItem()
-            }
         }
         super.onActivityResult(requestCode, resultCode, resultData)
     }
@@ -1448,33 +1433,6 @@ class ViewPagerActivity : BaseViewerActivity(), ViewPager.OnPageChangeListener, 
     override fun goToNextItem() {
         binding.viewPager.setCurrentItem(binding.viewPager.currentItem + 1, false)
         checkOrientation()
-    }
-
-    override fun launchViewVideoIntent(path: String) {
-        hideKeyboard()
-        ensureBackgroundThread {
-            val newUri = getFinalUriFromPath(path, BuildConfig.APPLICATION_ID) ?: return@ensureBackgroundThread
-            val mimeType = getUriMimeType(path, newUri)
-            Intent().apply {
-                action = Intent.ACTION_VIEW
-                setDataAndType(newUri, mimeType)
-                addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-                putExtra(IS_FROM_GALLERY, true)
-                putExtra(REAL_FILE_PATH, path)
-                putExtra(SHOW_PREV_ITEM, binding.viewPager.currentItem != 0)
-                putExtra(SHOW_NEXT_ITEM, binding.viewPager.currentItem != mMediaFiles.lastIndex)
-
-                try {
-                    startActivityForResult(this, REQUEST_VIEW_VIDEO)
-                } catch (e: ActivityNotFoundException) {
-                    if (!tryGenericMimeType(this, mimeType, newUri)) {
-                        toast(org.fossify.commons.R.string.no_app_found)
-                    }
-                } catch (e: Exception) {
-                    showErrorToast(e)
-                }
-            }
-        }
     }
 
     private fun checkSystemUI() {

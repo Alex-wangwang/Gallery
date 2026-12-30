@@ -4,13 +4,10 @@
     <string name="pin_to_the_top">शीर्ष पर पिन करें</string>
     <string name="switch_to_file_search">सभी दृश्यमान फ़ोल्डरों में फाइल खोज पर स्विच करें</string>
     <string name="show_all">सभी फोल्डर सामग्री दिखाएँ</string>
-    <string name="all_folders">सभी फोल्डर</string>
     <string name="folder_view">फोल्डर दृश्य पर स्विच करें</string>
     <string name="other_folder">अन्य फोल्डर</string>
     <string name="show_on_map">मानचित्र पर दिखाएँ</string>
     <string name="unknown_location">अज्ञात स्थान</string>
-    <string name="lock_orientation">लॉक ओरिएंटेशन</string>
-    <string name="unlock_orientation">ओरिएंटेशन अनलॉक करें</string>
     <string name="volume">आवाज़</string>
     <string name="brightness">ब्राइट्नस</string>
     <string name="gifs">GIFs</string>
@@ -36,7 +33,6 @@
     <string name="resize_factor">आकार बदलने का कारक</string>
     <string name="resize_factor_info">दिए गए प्रतिशत पर छवियों का आकार बदलें, मान 10 और 90 के भीतर होना चाहिए।</string>
     <string name="rotate">घुमाएँ</string>
-    <string name="error_saving_file">स्रोत फाइल को अधिलेखित नहीं किया जा सका</string>
     <string name="other_aspect_ratio">अन्य</string>
     <string name="wallpaper">वॉलपेपर</string>
     <string name="basic_editor">बुनियादी संपादक</string>
@@ -76,14 +72,11 @@
     <string name="scroll_thumbnails_horizontally">थंबनेल को क्षैतिज रूप से स्क्रॉल करें</string>
     <string name="allow_photo_gestures">ऊर्ध्वाधर इशारों के साथ फोटो की ब्राइट्नस को नियंत्रित करने की अनुमति दें</string>
     <string name="show_extended_details">फ़ुलस्क्रीन मीडिया पर विस्तृत विवरण दिखाएँ</string>
-    <string name="by_last_modified">अंतिम बार संशोधित</string>
     <string name="black_background_at_fullscreen">फ़ुलस्क्रीन मीडिया पर काली पृष्ठभूमि</string>
     <string name="delete_empty_folders">उनकी सामग्री को हटाने के बाद खाली फोल्डरों को हटा दें</string>
     <string name="hide_system_ui_at_fullscreen">फुलस्क्रीन मीडिया पर सिस्टम UI को स्वचालित रूप से छुपाएं</string>
     <string name="allow_video_gestures">ऊर्ध्वाधर इशारों के साथ वीडियो की मात्रा और ब्राइट्नस को नियंत्रित करने की अनुमति दें</string>
     <string name="manage_extended_details">विस्तारित विवरण प्रबंधित करें</string>
-    <string name="show_media_count">मुख्य दृश्य पर फोल्डर मीडिया गिनती दिखाएँ</string>
-    <string name="one_finger_zoom">फ़ुलस्क्रीन मीडिया पर एक अंगुली से ज़ूम करने की अनुमति दें</string>
     <string name="show_at_bottom">स्क्रीन के नीचे कुछ एक्शन बटन दिखाएँ</string>
     <string name="show_notch">यदि उपलब्ध हो तो एक पायदान दिखाएँ</string>
     <string name="allow_instant_change">स्क्रीन के किनारों पर क्लिक करके तुरंत मीडिया बदलने की अनुमति दें</string>
@@ -109,7 +102,6 @@
     <string name="faq_7_title">छवियों वाला फोल्डर दिखाई नहीं दे रहा है, या यह सभी आइटम नहीं दिखाता है। मैं क्या कर सकता हूँ?</string>
     <string name="faq_8_text">सम्मिलित फोल्डर में एक फोल्डर जोड़ने से स्वचालित रूप से कुछ भी बाहर नहीं निकलता है। आप क्या कर सकते हैं सेटिंग्स में जाएं -&gt; बहिष्कृत फोल्डर प्रबंधित करें, रूट फोल्डर \"/\" को बाहर करें, फिर सेटिंग्स में वांछित फोल्डर जोड़ें -&gt; शामिल फोल्डर प्रबंधित करें। इससे केवल चयनित फोल्डर ही दृश्यमान होंगे, क्योंकि बहिष्कृत और सम्मिलित दोनों ही पुनरावर्ती हैं और यदि किसी फोल्डर को बहिष्कृत और सम्मिलित दोनों किया गया है, तो यह दिखाई देगा।</string>
     <string name="show_image_file_types">छवि फाइल प्रकार दिखाएँ</string>
-    <string name="allow_zooming_videos">वीडियो को दो बार टैप करके ज़ूम करने की अनुमति दें</string>
     <string name="faq_11_text">निश्चित रूप से, थंबनेल दृश्य के दौरान बस \"ग्रुप बाय\" मेनू आइटम का उपयोग करें। आप फाइलों को लेने की तिथि सहित कई मानदंडों के अनुसार समूहित कर सकते हैं। यदि आप \"सभी फोल्डर सामग्री दिखाएं\" फ़ंक्शन का उपयोग करते हैं तो आप उन्हें फोल्डरों के आधार पर भी समूहित कर सकते हैं।</string>
     <string name="faq_3_text">आप वांछित एल्बम को देर तक दबा सकते हैं और क्रिया मेनू पर पिन आइकन का चयन कर सकते हैं, जो इसे शीर्ष पर पिन कर देगा। आप कई फोल्डरों को भी पिन कर सकते हैं, पिन किए गए आइटम डिफ़ॉल्ट सॉर्टिंग विधि द्वारा सॉर्ट किए जाएंगे।</string>
     <string name="faq_6_text">ऐसा हो सकता है कि आपको कुछ असामान्य एल्बम दिखाई देंगे। आप उन्हें लंबे समय तक दबाकर और बहिष्कृत करें का चयन करके आसानी से उन्हें बाहर कर सकते हैं। अगले संवाद में आप मूल फोल्डर का चयन कर सकते हैं, संभावना है कि यह अन्य संबंधित एल्बमों को भी प्रदर्शित होने से रोक देगा।</string>
@@ -127,14 +119,12 @@
     <string name="faq_1_text">सबसे पहले आपको अपनी डिवाइस सेटिंग्स के ऐप्स अनुभाग में वर्तमान में डिफ़ॉल्ट गैलरी ढूंढनी होगी, एक बटन ढूंढें जो \"डिफ़ॉल्ट रूप से खोलें\" जैसा कुछ कहता है, उस पर क्लिक करें, फिर \"डिफ़ॉल्ट साफ़ करें\" चुनें। अगली बार जब आप कोई छवि या वीडियो खोलने का प्रयास करेंगे तो आपको एक ऐप पिकर देखना चाहिए, जहां आप Fossify Gallery का चयन कर सकते हैं और इसे डिफ़ॉल्ट ऐप बना सकते हैं।</string>
     <string name="faq_5_text">एक्सक्लूड केवल Fossify Gallery में फोल्डर को प्रदर्शित करने से रोकता है, जबकि छिपाना सिस्टम-वार काम करता है और यह फोल्डर को अन्य गैलरी से भी छुपाता है। यह दिए गए फोल्डर में एक खाली \".nomedia\" फाइल बनाकर काम करता है, जिसे आप किसी फाइल प्रबंधक से भी हटा सकते हैं। ध्यान दें कि कुछ डिवाइस कैमरा, स्क्रीनशॉट और डाउनलोड जैसे फोल्डरों को छिपाने की अनुमति नहीं देते हैं।</string>
     <string name="faq_17_text">Android 11 के साथ आए सिस्टम परिवर्तनों के कारण इसने काम करना बंद कर दिया, ऐप अब वास्तविक फोल्डरों को ब्राउज़ नहीं कर सकता है, यह डेटा लाने के लिए तथाकथित MediaStore पर निर्भर करता है।</string>
-    <string name="include_photos">फ़ोटो शामिल करें</string>
     <string name="faq_11_title">क्या मैं किसी तरह मीडिया फाइल थंबनेल को समूहीकृत कर सकता हूँ?</string>
     <string name="app_launcher_name">गैलरी</string>
     <string name="edit">संपादित करें</string>
     <string name="open_camera">कैमरा खोलें</string>
     <string name="hidden">(छिपा हुआ)</string>
     <string name="excluded">(छोड़ा गया)</string>
-    <string name="pin_folder">फोल्डर पिन करें</string>
     <string name="images">छवियां</string>
     <string name="unpin_folder">फोल्डर अनपिन करें</string>
     <string name="change_orientation">ओरिएंटेशन बदलें</string>
@@ -145,7 +135,6 @@
     <string name="fixing">ठीक किया जा रहा है…</string>
     <string name="dates_fixed_successfully">तारीखें सफलतापूर्वक तय हो गईं</string>
     <string name="no_date_takens_found">कोई दिनांक लिया गया मान नहीं पाया गया है</string>
-    <string name="share_resized">एक संशोधित वर्शन शेयर करें</string>
     <string name="set_as_default_folder">डिफ़ॉल्ट फोल्डर के रूप में सेट करें</string>
     <string name="unset_as_default_folder">डिफ़ॉल्ट फोल्डर के रूप में अनसेट करें</string>
     <string name="reorder_by_dragging">फोल्डरों को खींचकर पुनः व्यवस्थित करें</string>
@@ -155,7 +144,6 @@
     <string name="manage_hidden_folders">छुपे हुए फोल्डर प्रबंधित करें</string>
     <string name="hidden_folders">छुपे हुए फोल्डर्स</string>
     <string name="hidden_folders_placeholder">ऐसा लगता है जैसे आपके पास \".nomedia\" फाइल के साथ कोई फोल्डर छिपा हुआ नहीं है।</string>
-    <string name="reorder_by_dragging_pro">खींचकर फोल्डरों को पुन: व्यवस्थित करें (Pro)</string>
     <string name="excluded_activity_placeholder">फोल्डरों को बाहर करने से वे अपने सबफोल्डरों के साथ केवल Fossify Gallery में छिपे रहेंगे, वे अभी भी अन्य अनुप्रयोगों में दिखाई देंगे।
 \n
 \nअगर आप इन्हें अन्य ऐप्स से भी छिपाना चाहते हैं, तो छिपाओ फ़ंक्शन का उपयोग करें।</string>
@@ -170,14 +158,12 @@
     <string name="editor">संपादक</string>
     <string name="unknown_file_location">अज्ञात फाइल स्थान</string>
     <string name="rotate_left">बायीं तरफ</string>
-    <string name="flip">पलटें</string>
     <string name="flip_horizontally">क्षैतिज रूप से पलटें</string>
     <string name="free_aspect_ratio">मुक्त</string>
     <string name="home_screen">होम स्क्रीन</string>
     <string name="lock_screen">लॉक स्क्रीन</string>
     <string name="by_last_modified_daily">अंतिम बार संशोधित (दैनिक)</string>
     <string name="by_last_modified_monthly">अंतिम बार संशोधित (मासिक)</string>
-    <string name="by_date_taken">दिनांक लिया गया</string>
     <string name="by_date_taken_daily">ली गई तिथि (दैनिक)</string>
     <string name="by_date_taken_monthly">ली गई तिथि (मासिक)</string>
     <string name="by_file_type">फाइल का प्रकार</string>
@@ -201,17 +187,12 @@
     <string name="rounded_corners">गोल कोनें</string>
     <string name="export_favorite_paths">पसंदीदा निर्यात करें</string>
     <string name="import_favorite_paths">पसंदीदा आयात करें</string>
-    <string name="paths_imported_successfully">पथ सफलतापूर्वक आयात किए गए</string>
-    <string name="media_management_prompt">यह सुनिश्चित करने के लिए कि सभी फाइल संचालन विश्वसनीय रूप से काम करते हैं, कृपया इस ऐप को अपनी डिवाइस सेटिंग्स में मीडिया प्रबंधन ऐप बनाएं।</string>
     <string name="password_protect_excluded">पासवर्ड बहिष्कृत फोल्डर दृश्यता की रक्षा करता है</string>
-    <string name="media_management_manual">कुछ गलत हो गया है, कृपया अपनी डिवाइस सेटिंग्स - ऐप्स - विशेष ऐप एक्सेस - मीडिया प्रबंधन ऐप्स में जाएं और इस ऐप को मीडिया प्रबंधित करने की अनुमति दें।</string>
-    <string name="media_management_note">यदि पुनर्निर्देशन काम नहीं करता है, तो कृपया अपनी डिवाइस सेटिंग्स - ऐप्स - विशेष ऐप एक्सेस - मीडिया प्रबंधन ऐप्स में जाएं और इस ऐप को मीडिया प्रबंधित करने की अनुमति दें।</string>
     <string name="media_management_alternative">यदि आप ऐसा नहीं करना चाहते हैं, तो आप अपने डिवाइस की सेटिंग्स - ऐप्स - विशेष ऐप एक्सेस - मीडिया प्रबंधन ऐप्स में भी जा सकते हैं और इस ऐप को मीडिया प्रबंधित करने की अनुमति दे सकते हैं।</string>
     <string name="alternative_media_access">यदि आप ऐसा नहीं करना चाहते हैं, तो आप वैकल्पिक रूप से केवल मीडिया फाइलों तक पहुँचने की अनुमति भी दे सकते हैं। उस स्थिति में आप छिपी हुई फाइलों के साथ काम नहीं कर पाएंगे। विशेष ऐप एक्सेस - मीडिया प्रबंधन ऐप और इस ऐप को मीडिया प्रबंधित करने की अनुमति दें।</string>
     <string name="media_only">केवल मीडिया</string>
     <string name="all_files">सभी फाइलें</string>
     <string name="search_all_files">मुख्य स्क्रीन पर फोल्डरों के बजाय सभी फ़ाइलें खोजें</string>
-    <string name="show_all_folders">सभी फोल्डरों की सामग्री शीघ्रता से दिखाएं टॉगल करने के लिए एक मेनू बटन दिखाएं</string>
     <string name="thumbnails">थंबनेल</string>
     <string name="fullscreen_media">फ़ुलस्क्रीन मीडिया</string>
     <string name="extended_details">विस्तृत विवरण</string>

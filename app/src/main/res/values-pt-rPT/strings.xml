@@ -3,16 +3,12 @@
     <string name="fix_date_taken">Corrigir data de captura</string>
     <string name="set_as_default_folder">Utilizar como pasta padrão</string>
     <string name="images">Imagens</string>
-    <string name="share_resized">Partilhar foto redimensionada</string>
     <string name="filter_media">Filtrar multimédia</string>
     <string name="no_media_with_filters">Não foram encontrados ficheiros que cumpram os requisitos.</string>
-    <string name="lock_orientation">Bloquear orientação</string>
     <string name="force_landscape">Impor modo horizontal</string>
-    <string name="reorder_by_dragging_pro">Organizar pastas por arrasto (Pro)</string>
     <string name="change_orientation">Alterar orientação</string>
     <string name="unknown_location">Localização desconhecida</string>
     <string name="no_date_takens_found">Não foram encontrados dados para a data de captura</string>
-    <string name="all_folders">Todas as pastas</string>
     <string name="videos">Vídeos</string>
     <string name="edit">Editar</string>
     <string name="use_default_orientation">Usar predefinição</string>
@@ -21,12 +17,10 @@
     <string name="hidden">(oculta)</string>
     <string name="reorder_by_dragging">Organizar pastas por arrasto</string>
     <string name="excluded">(excluído)</string>
-    <string name="unlock_orientation">Desbloquear orientação</string>
     <string name="fixing">A corrigir…</string>
     <string name="force_portrait">Impor modo vertical</string>
     <string name="unpin_folder">Desafixar pasta</string>
     <string name="portraits">Retratos</string>
-    <string name="pin_folder">Fixar pasta</string>
     <string name="change_filters_underlined"><u>Alterar filtros</u></string>
     <string name="dates_fixed_successfully">Dados corrigidos com sucesso</string>
     <string name="show_on_map">Mostrar no mapa</string>
@@ -55,7 +49,6 @@
     <string name="include_folders">Pastas incluídas</string>
     <string name="crop">Recortar</string>
     <string name="draw">Desenhar</string>
-    <string name="include_photos">Incluir fotos</string>
     <string name="include_videos">Incluir vídeos</string>
     <string name="animation">Animação</string>
     <string name="include_gifs">Incluir GIF</string>
@@ -83,7 +76,6 @@
     <string name="setting_wallpaper">A definir como fundo de ecrã…</string>
     <string name="wallpaper_set_successfully">Fundo definido com sucesso</string>
     <string name="lock_screen">Ecrã de bloqueio</string>
-    <string name="by_last_modified">Última modificação</string>
     <string name="delete_empty_folders">Apagar pastas vazias depois de remover o seu conteúdo</string>
     <string name="by_file_type">Tipo de ficheiro</string>
     <string name="show_folder_name">Mostrar nome da pasta</string>
@@ -113,7 +105,6 @@
     <string name="group_direct_subfolders">Agrupar subpastas</string>
     <string name="group_by">Agrupar por</string>
     <string name="do_not_group_files">Não agrupar ficheiros</string>
-    <string name="by_date_taken">Tirada em</string>
     <string name="by_date_taken_daily">Tirada em (por dia)</string>
     <string name="by_date_taken_monthly">Tirada em (por mês)</string>
     <string name="by_extension">Extensão</string>
@@ -145,7 +136,6 @@
     <string name="included_activity_placeholder">Se possuir pastas que contenham itens multimédia não reconhecidos pela aplicação, aqui pode adicioná-las manualmente.
 \n
 \nAdicionar itens aqui não exclui as restantes pastas.</string>
-    <string name="error_saving_file">Não foi possível substituir o ficheiro original</string>
     <string name="flip_vertically">Verticalmente</string>
     <string name="free_aspect_ratio">Livre</string>
     <string name="wallpaper">Papel de Parede</string>
@@ -161,16 +151,13 @@
     <string name="by_last_modified_daily">Última modificação (por dia)</string>
     <string name="by_last_modified_monthly">Última modificação (por mês)</string>
     <string name="hide_system_ui_at_fullscreen">Ocultar interface do sistema se em ecrã completo</string>
-    <string name="show_media_count">Mostrar número de ficheiros na vista principal</string>
     <string name="show_extended_details">Mostrar detalhes se em ecrã completo</string>
     <string name="manage_extended_details">Gerir detalhes exibidos</string>
     <string name="allow_down_gesture">Sair de ecrã completo com um gesto para baixo</string>
     <string name="compromise">Qualidade</string>
     <string name="avoid_showing_invalid_files">Não mostrar ficheiros inválidos</string>
     <string name="show_image_file_types">Mostrar o tipo da imagem</string>
-    <string name="allow_zooming_videos">Permitir ampliação de vídeos com dois toques</string>
     <string name="folder_thumbnail_style">Estilo de miniatura das pastas</string>
-    <string name="one_finger_zoom">Permitir ampliação com um dedo se em ecrã completo</string>
     <string name="allow_instant_change">Permitir troca imediata de ficheiro ao tocar nas margens do ecrã</string>
     <string name="allow_deep_zooming_images">Permitir ampliação profunda de imagens</string>
     <string name="hide_extended_details">Ocultar detalhes se a barra de estado estiver oculta</string>
@@ -185,16 +172,12 @@
     <string name="rounded_corners">Cantos arredondados</string>
     <string name="export_favorite_paths">Exportar favoritos</string>
     <string name="import_favorite_paths">Importar favoritos</string>
-    <string name="paths_imported_successfully">Caminhos importados com sucesso</string>
-    <string name="media_management_prompt">Para garantir que todas as operações de ficheiros funcionem corretamente, torne esta a aplicação padrão para gerir os ficheiros multimédia.</string>
-    <string name="media_management_manual">Ocorreu um erro. Aceda às definições e conceda as permissões necessárias para que esta aplicação possa fazer a gestão de ficheiros multimédia.</string>
     <string name="thumbnails">Miniaturas</string>
     <string name="fullscreen_media">Multimédia em ecrã completo</string>
     <string name="extended_details">Mais detalhes</string>
     <string name="all_files">Todos os ficheiros</string>
     <string name="manage_bottom_actions">Gerir exibição dos botões de ação</string>
     <string name="search_all_files">Pesquisar todos os ficheiros em vez de pastas no ecrã principal</string>
-    <string name="show_all_folders">Mostrar botão para alternar rapidamente a opção Mostrar conteúdo de todas as pastas</string>
     <string name="toggle_file_visibility">Alternar visibilidade dos ficheiros</string>
     <string name="faq_5_title">Qual a diferença entre ocultar e excluir uma pasta?</string>
     <string name="faq_2_text">Existem duas soluções. Reinstala a aplicação ou, nas Definições do sistema –&gt; Gerir aplicações –&gt; Informações da aplicação, seleccone Limpar dados. Reiniciará assim todas as suas definições na aplicação mas não apagará os seus ficheiros multimedia.</string>
@@ -208,7 +191,6 @@
     <string name="faq_14_text">Pode seleccionar \"Mostrar ocultos temporariamente \" do menu, ou então habilite \"Mostrar itens ocultos\" nas Definições. As pastas ficam ocultas quando se lhes introduz um ficheiro \".nomedia\", também ele oculto. É possível apagar esse ficheiro com um gestor de ficheiros. No entanto, tome em atenção que a acção de ocultar é recursiva, e todas as subpastas ficarão ocultas também. E é por isso que para tornar visíveis as subpastas deve fazê-lo a montante, a partir da pasta superior na hierarquia.</string>
     <string name="faq_15_text">A cache da aplicação pode ter um tamanho até 250MB, que confere um carregamento de imagem mais rápido. Se a aplicação está a ocupar ainda mais espaço, provavelmente é devido a ter itens na reciclagem. Esses ficheiros contam para o tamanho da aplicação. Pode esvaziar a reciclagem ao abrir e eliminar todos os ficheiros, ou a partir das definições da aplicação. Cada ficheiro na reciclagem é eliminado após 30 dias.</string>
     <string name="faq_17_title">Por que não posso incluir pastas ocultas?</string>
-    <string name="flip">Inverter</string>
     <string name="interval">Intervalo</string>
     <string name="random_order">Ordem aleatória</string>
     <string name="move_backwards">Recuar</string>
@@ -229,7 +211,6 @@
     <string name="media_management_alternative">Se não o quiser fazer, aceda às definições e conceda as permissões necessárias para que esta aplicação possa fazer a gestão de ficheiros multimédia.</string>
     <string name="alternative_media_access">Alternativamente, pode conceder apenas a permissão para aceder aos ficheiros multimédia. Neste caso, acede aos ficheiros mas não consegue fazer a sua gestão nem aceder aos ficheiros ocultos.</string>
     <string name="media_only">Apenas multimédia</string>
-    <string name="media_management_note">Se o redirecionamento não funcionar, aceda às definições e conceda as permissões necessárias para que esta aplicação possa fazer a gestão de ficheiros multimédia.</string>
     <string name="faq_2_title">Bloqueei a aplicação com uma palavra-passe mas agora esqueci-me dela. O que posso fazer?</string>
     <string name="faq_16_text">A partir do Android 11, você não pode mais ocultar ou exibir arquivos ou pastas, também não pode ver os ocultos nos aplicativos da galeria devido a restrições do sistema. Você terá que usar algum gerenciador de arquivos para isso.</string>
     <string name="faq_16_text_extra">Também poder conceder a esta aplicação a permissão para aceder a todos os ficheiros nas definições. Desta forma, será possível mostrar os ficheiros ocultos e executar ações de ficheiros de uma forma mais fiável.</string>

@@ -3,11 +3,9 @@
     <string name="app_launcher_name">Galleri</string>
     <string name="edit">Gjer om</string>
     <string name="open_camera">Opna kameraet</string>
-    <string name="pin_folder">Fest mappa</string>
     <string name="unpin_folder">Løys mappa</string>
     <string name="pin_to_the_top">Fest øvst</string>
     <string name="show_all">Syn innhaldet i alle mapper</string>
-    <string name="all_folders">Alle mapper</string>
     <string name="folder_view">Byt til mappesyning</string>
     <string name="other_folder">Anna mappe</string>
     <string name="show_on_map">Syn på kartet</string>

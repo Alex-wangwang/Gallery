@@ -5,10 +5,8 @@
     <string name="open_camera">گۊشیڌن شؽواتگر</string>
     <string name="hidden">(بؽڌار)</string>
     <string name="excluded">(شامل نؽبۊ)</string>
-    <string name="pin_folder">دیسنیڌن دوبلگه</string>
     <string name="unpin_folder">وورداشتن دیسنیڌن دوبلگه</string>
     <string name="pin_to_the_top">دیسنیڌن ب روء</string>
-    <string name="all_folders">پوی دوبلگه یل</string>
     <string name="other_folder">دوبلگه یل دیری</string>
     <string name="unknown_location">جاگه ن دیاری</string>
     <string name="volume">هندا دونگ</string>
@@ -23,8 +21,6 @@
     <string name="folder_view">آلشت و نما دوبلگه یل</string>
     <string name="show_on_map">نشووݩ داڌن ری نشقه</string>
     <string name="brightness">رۊشنایی</string>
-    <string name="lock_orientation">چفت لر خردن</string>
-    <string name="unlock_orientation">وورداشتن چفت لر خردن</string>
     <string name="change_orientation">آلشت راستا</string>
     <string name="force_portrait">مجبۊر کردن و عمۊدی</string>
     <string name="force_landscape">مجبۊر کردن و اوفوقی</string>
@@ -34,12 +30,10 @@
     <string name="dates_fixed_successfully">ویرگارا و خۊوی رفع وابین</string>
     <string name="no_date_takens_found">ویرگار شؽوات وورداری نجۊرست</string>
     <string name="playback_speed">ترات پشک</string>
-    <string name="share_resized">یک رسۊوی نوسخه آلشت هندا داڌه وابیڌه</string>
     <string name="switch_to_file_search">آلشت و پیتینیڌن فایل منجا پوی دوبلگه یل دیاری</string>
     <string name="set_as_default_folder">سامووݩ و عونوان دوبلگه پؽش فرز</string>
     <string name="unset_as_default_folder">وورداشتن سامووݩ و عونوان دوبلگه پؽش فرز</string>
     <string name="reorder_by_dragging">ترتیب دوبلگه یل وا کشیڌن</string>
-    <string name="reorder_by_dragging_pro">ترتیب دوبلگه یل وا کشیڌن (هرفه ای)</string>
     <string name="restore_to_path">وورگندن و «%s»</string>
     <string name="filter_media">فیلتر وارسگر</string>
     <string name="raw_images">شؽواتا خام</string>
@@ -53,14 +47,12 @@
     <string name="image_editing_failed">آلشتکاری شؽوات شکست خرد</string>
     <string name="unknown_file_location">جاگه فایل ن دیاری</string>
     <string name="overwrite_original">ری نویسی نوسخه ٱسلی</string>
-    <string name="error_saving_file">نترست فایل ٱسلی ن ری نویسی کونه</string>
     <string name="rotate_left">لر داڌن و چپ</string>
     <string name="rotate_right">لر داڌن و راست</string>
     <string name="rotate_one_eighty">لر داڌن 180 درجه</string>
     <string name="transform">آلشت هندا</string>
     <string name="crop">بۊریڌن</string>
     <string name="draw">کشیڌن</string>
-    <string name="flip">آینه ای کردن</string>
     <string name="flip_horizontally">آینه ای کردن اوفوقی</string>
     <string name="flip_vertically">آینه ای کردن عمۊدی</string>
     <string name="free_aspect_ratio">آزاڌ</string>
@@ -74,7 +66,6 @@
     <string name="allow_changing_aspect_ratio">بؽل نسبت ٱبعاد آلشت بۊ</string>
     <string name="slideshow">نشووݩ داڌن خوتکار</string>
     <string name="interval">فاسله وندن</string>
-    <string name="include_photos">شؽواتا ن هم بیار</string>
     <string name="include_videos">ویدیو یل ن هم بیار</string>
     <string name="include_gifs">گیفا ن هم بیار</string>
     <string name="random_order">ترتیب تساڌۊفی</string>

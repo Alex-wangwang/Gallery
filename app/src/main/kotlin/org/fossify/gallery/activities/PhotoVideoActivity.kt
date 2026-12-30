@@ -434,8 +434,6 @@ open class PhotoVideoActivity : BaseViewerActivity(), ViewPagerFragment.Fragment
 
     override fun goToNextItem() {}
 
-    override fun launchViewVideoIntent(path: String) {}
-
     override fun isSlideShowActive() = false
 
     override fun isFullScreen() = mIsFullScreen

@@ -4,17 +4,13 @@
     <string name="edit">Redakti</string>
     <string name="open_camera">Malfermi fotilon</string>
     <string name="hidden">(kaŝita)</string>
-    <string name="pin_folder">Alpingli dosierujon</string>
     <string name="unpin_folder">Depingli dosierujon</string>
     <string name="pin_to_the_top">Alpingli supren</string>
-    <string name="all_folders">Ĉiuj dosierujoj</string>
     <string name="other_folder">Alia dosierujo</string>
     <string name="show_on_map">Montri sur mapo</string>
     <string name="unknown_location">Nekonata loko</string>
     <string name="volume">Laŭto</string>
     <string name="brightness">Helo</string>
-    <string name="lock_orientation">Ŝlosi orientiĝon</string>
-    <string name="unlock_orientation">Malŝlosi orientiĝon</string>
     <string name="change_orientation">Ŝanĝi orientiĝon</string>
     <string name="fixing">Korektado…</string>
     <string name="images">Bildoj</string>
@@ -36,7 +32,6 @@
     <string name="force_landscape">Ĉiam uzi horizontalan orientiĝon</string>
     <string name="fix_date_taken">Korekti prenodaton</string>
     <string name="dates_fixed_successfully">Datoj sukcese korektitaj</string>
-    <string name="share_resized">Kunhavigi regrandigitan version</string>
     <string name="exclude_folder_parent">Anstataŭe ekskluzivi patron?</string>
     <string name="no_media_with_filters">Neniu aŭdvidaĵo estis trovita kun la elektitaj filtroj.</string>
     <string name="change_filters_underlined"><u>Ŝanĝi filtrojn</u></string>
@@ -44,7 +39,6 @@
     <string name="set_as_default_folder">Difini kiel defaŭlta dosierujo</string>
     <string name="unset_as_default_folder">Maldifini kiel defaŭlta dosierujo</string>
     <string name="reorder_by_dragging">Reordigi dosierujojn per treni</string>
-    <string name="reorder_by_dragging_pro">Reordigi dosierujojn per treni (Pro)</string>
     <string name="restore_to_path">Restaŭrado al \"%s\"</string>
     <string name="filter_media">Filtri aŭdvidaĵojn</string>
     <string name="hide_folder_description">Ĉi tiu funkcio kaŝas dosierujon per aldoni al ĝi dosieron nomitan \".nomedia\", kaj ankaŭ kaŝas ĉiujn subdosierujojn. Vi povos vidi ilin per baskuligi la opcion \"Montri kaŝitajn elementojn\" en la agordoj. Ĉu vi ŝatus adi?</string>
@@ -79,10 +73,8 @@
         <item quantity="other">Malsukcesis regrandigi %d bildojn</item>
     </plurals>
     <string name="image_editing_failed">Malsukcesis la redakto de bildo</string>
-    <string name="error_saving_file">Ne povis superskribi la fontan dosieron</string>
     <string name="transform">Transformi</string>
     <string name="draw">Desegni</string>
-    <string name="flip">Renversi</string>
     <string name="free_aspect_ratio">Libera</string>
     <string name="other_aspect_ratio">Alia</string>
     <string name="wallpaper">Ekranfono</string>
@@ -96,7 +88,6 @@
     <string name="lock_screen">Ŝlosekrano</string>
     <string name="allow_changing_aspect_ratio">Permesi ŝanĝi bildformaton</string>
     <string name="home_and_lock_screen">Hejma kaj ŝlosa ekranoj</string>
-    <string name="include_photos">Inkluzivi fotojn</string>
     <string name="include_videos">Inkluzivi filmetojn</string>
     <string name="include_gifs">Inkluzivi GIF-bildojn</string>
     <string name="setting_wallpaper">Difinado kiel ekranfono…</string>
@@ -112,7 +103,6 @@
     <string name="by_folder">Dosierujo</string>
     <string name="random_order">Hazarda ordo</string>
     <string name="no_animation">Neniu</string>
-    <string name="by_last_modified">Laste modifita</string>
     <string name="by_last_modified_monthly">Laste modifita (monate)</string>
     <string name="slide">Glito</string>
     <string name="no_media_for_slideshow">Neniu aŭdvidaĵo por la bildserio estis trovita</string>
@@ -121,7 +111,6 @@
     <string name="slideshow_ended">La bildserio finiĝis</string>
     <string name="do_not_group_files">Ne grupigi dosierojn</string>
     <string name="by_file_type">Dosiertipo</string>
-    <string name="by_date_taken">Kreodato</string>
     <string name="by_date_taken_daily">Kreodato (tage)</string>
     <string name="by_date_taken_monthly">Kreodato (monate)</string>
     <string name="by_extension">Dosiersufikso</string>
@@ -151,7 +140,6 @@
     <string name="mark_favorite_items">Marki plej ŝatatajn elementojn</string>
     <string name="show_file_count_line">Montri nombron de dosieroj en aparta linio</string>
     <string name="show_recycle_bin">Montri rubujojn sur la ekrano de dosierujoj</string>
-    <string name="one_finger_zoom">Permesi zomadon per unu fingro por plenekranaj aŭdvidaĵoj</string>
     <string name="allow_instant_change">Permesi tuje ŝanĝi aŭdvidaĵojn per alklaki flankojn de la ekrano</string>
     <string name="allow_one_to_one_zoom">Permesi 1:1-an zomon per duobla frapeto</string>
     <string name="open_videos_on_separate_screen">Legi filmetojn sur alia ekrano per horizontalaj moviĝoj</string>
@@ -160,7 +148,6 @@
     <string name="compromise">Kompromiso</string>
     <string name="show_extended_details">Montri pliajn detalojn sur plenekranaj aŭdvidaĵoj</string>
     <string name="manage_extended_details">Administri pliajn detalojn</string>
-    <string name="show_media_count">Montri nombron de aŭdvidaĵoj en dosieroj en la ĉefa vido</string>
     <string name="show_at_bottom">Montri kelkajn butonojn de akcio je la malsupro de la ekrano</string>
     <string name="allow_deep_zooming_images">Permesi profundan zomadon de bildoj</string>
     <string name="deep_zoomable_images">Profunde zomeblaj bildoj</string>
@@ -169,7 +156,6 @@
     <string name="show_notch">Montri noĉon se disponebla</string>
     <string name="allow_rotating_gestures">Permesi turni bildojn per moviĝoj</string>
     <string name="avoid_showing_invalid_files">Eviti montri nevalidajn dosierojn</string>
-    <string name="allow_zooming_videos">Permesi zomi sur filmetoj per duobla frapeto</string>
     <string name="folder_thumbnail_style">Stilo de dosierujaj bildetoj</string>
     <string name="file_thumbnail_style">Stiloj de dosieraj bildetoj</string>
     <string name="hide_extended_details">Kaŝi pliajn detalojn kiam la stata breto estas kaŝita</string>
@@ -181,11 +167,8 @@
     <string name="export_favorite_paths">Eksporti plej ŝatatajn</string>
     <string name="square">Kvadrato</string>
     <string name="rounded_corners">Rondaj anguloj</string>
-    <string name="media_management_prompt">Por certigi, ke ĉiuj operacioj sur dosieroj ĝuste funkcias, bonvolu igi tiun ĉi aplikaĵon aplikaĵo de administrado de aŭdvidaĵoj en viaj aparataj agordoj.</string>
-    <string name="paths_imported_successfully">Vojoj sukcese importitaj</string>
     <string name="password_protect_excluded">Protekti per pasvorto videblecon de ekskluzivitaj dosierujoj</string>
     <string name="all_files">Ĉiuj dosieroj</string>
-    <string name="media_management_note">Se la alidirekto ne funkcias, bonvolu iri al viaj aparataj Agordoj - Aplikaĵoj - Specialaj permesoj de aplikaĵoj - Aplikaĵoj de administrado de aŭdvidaĵoj kaj permesi, ke tiu ĉi aplikaĵo administru aŭdvidaĵojn.</string>
     <string name="extended_details">Pliaj detaloj</string>
     <string name="bottom_actions">Malsupraj akcioj</string>
     <string name="manage_bottom_actions">Administri videblajn malsuprajn akciojn</string>
@@ -194,10 +177,8 @@
     <string name="media_exceeds_device_capabilities">La aŭdvidaĵo superas la kapablojn de la aparato.</string>
     <string name="unsupported_format">Nesubtenita dosiertipo.</string>
     <string name="media_only">Nur aŭdvidaĵoj</string>
-    <string name="media_management_manual">Io malĝustas. Bonvolu iri al viaj aparataj Agordoj - Aplikaĵoj - Specialaj permesoj de aplikaĵoj - Aplikaĵoj de administrado de aŭdvidaĵoj kaj permesi, ke tiu ĉi aplikaĵo administru aŭdvidaĵojn.</string>
     <string name="alternative_media_access">Alia, vi povas permesi atingon nur al aŭdvidaĵaj dosieroj. Tiukaze, vi tamen ne povos interagi kun kaŝitaj dosieroj.</string>
     <string name="search_all_files">Serĉi ĉiujn dosierojn anstataŭ dosierujojn je la ĉefekrano</string>
-    <string name="show_all_folders">Montri menubutonon por rapide baskuligi \"Montri enhavon de ĉiuj dosierujoj\"</string>
     <string name="toggle_file_visibility">Baskuligi videblecon de dosieroj</string>
     <string name="faq_1_title">Kiel mi povas igi Fossify Galerio la defaŭlta aparata galerio?</string>
     <string name="media_management_alternative">Se vi ne volas tion fari, vi ankaŭ povus iri al viaj aparataj Agordoj - Aplikaĵoj - Specialaj permesoj de aplikaĵoj - Aplikaĵoj de administrado de aŭdvidaĵoj kaj permesi, ke tiu ĉi aplikaĵo administru aŭdvidaĵoj.</string>

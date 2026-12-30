@@ -1,22 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="share_resized">Rhannu fersiwn wedi\'i ailfeintio</string>
     <string name="app_launcher_name">Oriel</string>
     <string name="edit">Golygu</string>
     <string name="open_camera">Agor y camera</string>
     <string name="hidden">(cudd)</string>
     <string name="show_all">Dangos cynnwys o bob ffolder</string>
     <string name="excluded">(wedi\'i eithrio)</string>
-    <string name="pin_folder">Pinio\'r ffolder</string>
     <string name="unpin_folder">Dadbinio\'r ffolder</string>
-    <string name="all_folders">Pob ffolder</string>
     <string name="other_folder">Ffolder arall</string>
     <string name="show_on_map">Dangos ar y map</string>
     <string name="unknown_location">Lleoliad anhysbys</string>
     <string name="volume">Uchder sain</string>
     <string name="brightness">Disgleirdeb</string>
-    <string name="lock_orientation">Cloi\'r gorweddiad</string>
-    <string name="unlock_orientation">Datgloi\'r gorweddiad</string>
     <string name="change_orientation">Newid y gorweddiad</string>
     <string name="force_portrait">Gorfodi darlun</string>
     <string name="force_landscape">Gorfodi tirlun</string>
@@ -51,7 +46,6 @@
     <string name="transform">Trawsnewid</string>
     <string name="crop">Tocio</string>
     <string name="draw">Peintio</string>
-    <string name="flip">Cildroi</string>
     <string name="flip_horizontally">Cildroi\'n llorweddol</string>
     <string name="other_aspect_ratio">Arall</string>
     <string name="wallpaper">Papur wal</string>
@@ -81,7 +75,6 @@
     <string name="show_recycle_bin_last">Dangos y Bin Ailgylchu fel eitem ddiwethaf ar y prif sgrin</string>
     <string name="extended_details">Manylion uwch</string>
     <string name="manage_bottom_actions">Rheoli gweithredoedd gwaelod gweladwy</string>
-    <string name="include_photos">Cynnwys lluniau</string>
     <string name="random_order">Trefn ar hap</string>
     <string name="delete_empty_folders">Dileu ffolderi gwag ar ôl dileu eu cynnwys</string>
     <string name="max_brightness">Defnyddio disgleirdeb mwyaf wrth edrych ar gyfryngau sgrin lawn</string>
@@ -96,7 +89,6 @@
     <string name="images_resized_successfully">Wedi ailfeintio\'r delweddau\'n llwyddiannus</string>
     <string name="move_backwards">Symud yn ôl</string>
     <string name="loop_slideshow">Ailadrodd sioe sleidiau</string>
-    <string name="by_date_taken">Dyddiad y\'i cymerwyd</string>
     <string name="show_folder_name">Dangos enw y ffolder</string>
     <string name="loop_videos">Ailadrodd fideos</string>
     <string name="export_favorite_paths">Allforio ffefrynnau</string>
@@ -144,12 +136,9 @@
     <string name="show_image_file_types">Dangos estyniadau ffeil ar ddelweddau</string>
     <string name="file_thumbnail_style">Arddull cryno-lun ffeil</string>
     <string name="reorder_by_dragging">Aildrefnu ffolderi drwy lusgo</string>
-    <string name="paths_imported_successfully">Wedi mewnforio\'r llwybrau\'n llwyddiannus</string>
     <string name="toggle_file_visibility">Newid gwelededd y ffeil</string>
     <string name="no_media_with_filters">Ni chanfuwyd unrhyw ffeiliau cyfryngau gyda\'r hidlyddion a ddewiswyd.</string>
-    <string name="show_media_count">Dangos nifer y cyfryngau mewn ffolderi ar y prif olyg</string>
     <string name="allow_changing_aspect_ratio">Caniatáu i newid cymhareb yr agwedd</string>
-    <string name="by_last_modified">Wedi\'i addasu yn ddiwethaf</string>
     <string name="by_last_modified_daily">Wedi\'i addasu yn ddiwethaf (dyddiol)</string>
     <string name="folder_on_widget">Ffolder sydd yn cael ei ddangos ar y teclyn:</string>
     <string name="by_last_modified_monthly">Wedi\'i addasu yn ddiwethaf (misol)</string>
