@@ -3,6 +3,7 @@
 package org.fossify.gallery.fragments
 
 import android.graphics.Color
+import android.graphics.SurfaceTexture
 import android.view.Gravity
 import android.view.HapticFeedbackConstants
 import android.view.MotionEvent
@@ -26,6 +27,7 @@ import androidx.media3.exoplayer.source.ProgressiveMediaSource
 import androidx.media3.extractor.mp4.Mp4Extractor
 import org.fossify.commons.extensions.getProperBackgroundColor
 import org.fossify.commons.extensions.toast
+import org.fossify.commons.helpers.ensureBackgroundThread
 import org.fossify.gallery.R
 import org.fossify.gallery.databinding.PagerPhotoItemBinding
 import org.fossify.gallery.extensions.config
@@ -35,6 +37,7 @@ import kotlin.math.abs
 import kotlin.math.roundToInt
 
 private const val HALF_TURN_DEGREES = 180
+private const val TEXTURE_RELEASE_TIMEOUT_MS = 2500L
 
 /** Exists only for a motion photo. The original image and its zoom state stay underneath the clip. */
 internal class MotionPhotoPlayer(
@@ -170,8 +173,14 @@ internal class MotionPhotoPlayer(
         holding = false
         val current = player ?: return
         player = null
+        val playbackThread = current.playbackLooper.thread
         current.release()
         binding.motionOverlay.apply {
+            // release() can time out while the decoder still writes to this texture.
+            val surface = getChildAt(0) as? TextureView
+            if (surface != null && surface.isAvailable && playbackThread.isAlive) {
+                surface.surfaceTextureListener = DeferredTextureRelease(playbackThread)
+            }
             isVisible = false
             removeAllViews()
             background = null
@@ -179,4 +188,26 @@ internal class MotionPhotoPlayer(
         binding.motionPlay.setText(R.string.play_motion_photo)
         binding.motionPlay.setCompoundDrawablesRelativeWithIntrinsicBounds(R.drawable.ic_play_vector, 0, 0, 0)
     }
+}
+
+private class DeferredTextureRelease(private val playbackThread: Thread) : TextureView.SurfaceTextureListener {
+    override fun onSurfaceTextureDestroyed(surface: SurfaceTexture): Boolean {
+        if (!playbackThread.isAlive) return true
+
+        // The default ExoPlayer owns its playback thread. Bound the wait in case it never exits.
+        ensureBackgroundThread {
+            try {
+                playbackThread.join(TEXTURE_RELEASE_TIMEOUT_MS)
+            } catch (_: InterruptedException) {
+                Thread.currentThread().interrupt()
+            } finally {
+                surface.release()
+            }
+        }
+        return false
+    }
+
+    override fun onSurfaceTextureAvailable(surface: SurfaceTexture, width: Int, height: Int) = Unit
+    override fun onSurfaceTextureSizeChanged(surface: SurfaceTexture, width: Int, height: Int) = Unit
+    override fun onSurfaceTextureUpdated(surface: SurfaceTexture) = Unit
 }
