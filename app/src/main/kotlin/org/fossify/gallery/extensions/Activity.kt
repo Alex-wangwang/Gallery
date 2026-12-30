@@ -296,7 +296,12 @@ fun BaseSimpleActivity.toggleFileVisibility(oldPath: String, hide: Boolean, call
     }
 
     val newPath = "$path/$filename"
-    renameFile(oldPath, newPath, false) { success, useAndroid30Way ->
+    renameFile(oldPath, newPath, false) { success, _ ->
+        if (!success) {
+            toast(org.fossify.commons.R.string.unknown_error_occurred)
+            return@renameFile
+        }
+
         runOnUiThread {
             callback?.invoke(newPath)
         }
@@ -328,16 +333,16 @@ fun BaseSimpleActivity.tryDeleteFileDirItem(
     fileDirItem: FileDirItem, allowDeleteFolder: Boolean = false, deleteFromDatabase: Boolean,
     callback: ((wasSuccess: Boolean) -> Unit)? = null
 ) {
-    deleteFile(fileDirItem, allowDeleteFolder, isDeletingMultipleFiles = false) {
-        if (deleteFromDatabase) {
+    deleteFile(fileDirItem, allowDeleteFolder, isDeletingMultipleFiles = false) { wasSuccess ->
+        if (wasSuccess && deleteFromDatabase) {
             ensureBackgroundThread {
                 deleteDBPath(fileDirItem.path)
                 runOnUiThread {
-                    callback?.invoke(it)
+                    callback?.invoke(wasSuccess)
                 }
             }
         } else {
-            callback?.invoke(it)
+            callback?.invoke(wasSuccess)
         }
     }
 }

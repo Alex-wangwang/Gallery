@@ -1257,23 +1257,27 @@ class ViewPagerActivity : BaseViewerActivity(), ViewPager.OnPageChangeListener, 
                 return@checkManageMediaOrHandleSAFDialogSdk30
             }
 
-            mIgnoredPaths.add(fileDirItem.path)
-            val media = mMediaFiles.filter { !mIgnoredPaths.contains(it.path) } as ArrayList<Medium>
-            if (media.isNotEmpty()) {
+            tryDeleteFileDirItem(fileDirItem, false, true) { wasSuccess ->
                 runOnUiThread {
-                    refreshUI(media, false)
-                }
-            }
+                    if (isDestroyed || isFinishing) {
+                        return@runOnUiThread
+                    }
 
-            if (media.size == 1) {
-                onPageSelected(0)
-            }
+                    if (!wasSuccess) {
+                        toast(org.fossify.commons.R.string.unknown_error_occurred)
+                        return@runOnUiThread
+                    }
 
-            tryDeleteFileDirItem(fileDirItem, false, true) {
-                mIgnoredPaths.remove(fileDirItem.path)
-                if (media.isEmpty()) {
-                    deleteDirectoryIfEmpty()
-                    finish()
+                    val currentPath = getCurrentPath()
+                    val media = mMediaFiles.filterTo(ArrayList()) { it.path != fileDirItem.path }
+                    if (media.isEmpty()) {
+                        deleteDirectoryIfEmpty()
+                        finish()
+                    } else {
+                        val currentPosition = media.indexOfFirst { it.path == currentPath }
+                        mPos = if (currentPosition != -1) currentPosition else mPos.coerceIn(0, media.lastIndex)
+                        refreshUI(media, false)
+                    }
                 }
             }
         }
