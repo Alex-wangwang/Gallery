@@ -80,7 +80,9 @@ fun Activity.setAs(path: String) {
 }
 
 fun Activity.openPath(path: String, forceChooser: Boolean, extras: HashMap<String, Boolean> = HashMap()) {
-    openPathIntent(path, forceChooser, BuildConfig.APPLICATION_ID, extras = extras)
+    // Commons only adds this flag automatically for the original Gallery IDs.
+    val galleryExtras = hashMapOf(IS_FROM_GALLERY to true).apply { putAll(extras) }
+    openPathIntent(path, forceChooser, BuildConfig.APPLICATION_ID, extras = galleryExtras)
 }
 
 fun Activity.launchGesturePlayer(path: String, extras: HashMap<String, Boolean> = HashMap()) {
